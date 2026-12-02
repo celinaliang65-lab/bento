@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- 盒你一起｜路演互動盲盒頁  版本 v1.1（2026-12-02）填入看板網址 -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>盒你一起 Bento Together｜今日盲盒</title>
+<style>
+/* ===== 顏色設定：要換配色只改這一區 ===== */
+:root{
+  --bg:#F6F3EC;        /* 背景 燕麥米白 */
+  --ink:#2B3340;       /* 主要文字 */
+  --sub:#6B7280;       /* 次要文字 */
+  --box:#5B6F88;       /* 盲盒 霧藍 */
+  --ribbon:#D9AC59;    /* 束帶 溫潤金 */
+  --main:#3F5168;      /* 主按鈕 深藍 */
+  --green:#2E7D5B;     /* 循環綠 */
+  --mealA:#D9AC59;     /* A 紅肉 芥末黃 */
+  --mealB:#7C93AE;     /* B 白肉 霧藍 */
+  --mealC:#8FA88A;     /* C 蔬食 鼠尾草綠 */
+  --mealM:#2F3236;     /* 今日盲盒 炭黑 */
+  --card:#FFFFFF;
+}
+/* ======================================== */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+body{min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;min-height:100vh;padding:20px 18px 28px;display:flex;flex-direction:column}
+.brand{align-self:center;background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);user-select:none;cursor:pointer}
+h1{font-size:24px;text-align:center;margin:22px 0 6px}
+.lead{text-align:center;color:var(--sub);font-size:14px;margin-bottom:18px}
+.foot{margin-top:auto;padding-top:18px;text-align:center;color:var(--sub);font-size:12px}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex}
+
+/* 選餐 */
+.meals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meal{border:0;border-radius:16px;min-height:118px;padding:14px;color:#fff;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3px 8px rgba(0,0,0,.12);transition:transform .12s}
+.meal:active{transform:scale(.97)}
+.meal b{font-size:20px}
+.meal span{font-size:13px;opacity:.92}
+.meal[data-m=A]{background:var(--mealA)}
+.meal[data-m=B]{background:var(--mealB)}
+.meal[data-m=C]{background:var(--mealC)}
+.meal[data-m=M]{background:var(--mealM)}
+
+/* 九宮格 */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.box{position:relative;aspect-ratio:1/1.05;border:0;border-radius:14px;background:var(--box);cursor:pointer;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.15);animation:float 3s ease-in-out infinite;font:inherit}
+.box:nth-child(3n+2){animation-delay:.6s}.box:nth-child(3n){animation-delay:1.2s}
+.box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:18%;transform:translateX(-50%);background:var(--ribbon)}
+.box svg{position:absolute;left:50%;top:26%;width:52%;transform:translateX(-50%)}
+.box i{position:absolute;left:0;right:0;bottom:8%;color:#fff;font-style:normal;font-size:12px;font-weight:700;text-align:center}
+@keyframes float{50%{transform:translateY(-4px)}}
+
+/* 開盒 */
+.stage{flex:1;display:flex;align-items:center;justify-content:center}
+.big{position:relative;width:62%;aspect-ratio:1/1.1;background:var(--box);border-radius:16px;box-shadow:0 14px 30px rgba(0,0,0,.2);animation:shake .5s ease-in-out 3}
+.big svg{position:absolute;left:50%;top:32%;width:46%;transform:translateX(-50%)}
+.rib{position:absolute;left:50%;top:0;bottom:0;width:18%;margin-left:-9%;background:var(--ribbon);transform-origin:top center;animation:pop .7s 1.3s forwards}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes pop{to{transform:translate(30px,-60px) rotate(24deg);opacity:0}}
+
+/* 揭曉 */
+.cong{font-size:12px;letter-spacing:3px;color:var(--sub);text-align:center;margin-top:-2px;margin-bottom:16px}
+.card{background:var(--card);border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);animation:flip .5s ease-out}
+@keyframes flip{from{transform:rotateX(70deg);opacity:0}to{transform:none;opacity:1}}
+.prize{display:flex;gap:14px;align-items:center}
+.badge{flex:none;width:78px;height:78px;border-radius:50%;background:var(--green);border:4px solid var(--ribbon);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:20px;line-height:1.05;text-align:center}
+.badge small{font-size:11px;font-weight:700}
+.pname{font-size:17px;font-weight:800;margin-bottom:4px}
+.meta{font-size:12px;color:var(--sub);line-height:1.5}
+.why{margin-top:12px;padding-top:10px;border-top:1px dashed #d8d4cb;font-size:13px}
+.pick{margin-top:12px;background:#EEF2F6;border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.pick .lbl{font-size:12px;color:var(--sub)}
+.pick .pin{font-size:24px;font-weight:800;letter-spacing:4px;font-variant-numeric:tabular-nums}
+.chef .badge{background:var(--mealM)}
+.chef .pick{background:#FFF4DD}
+.q{margin-top:14px}
+.q p{font-size:15px;font-weight:700;margin-bottom:10px;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:2px solid var(--main);background:#fff;color:var(--main);border-radius:12px;padding:12px 4px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.opt.sel{background:var(--main);color:#fff}
+.opt:disabled{cursor:default}
+.thanks{text-align:center;font-size:14px;color:var(--green);font-weight:700;margin-top:10px;min-height:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand" id="brand">盒你一起 Bento Together</div>
+
+  <!-- ① 選餐 -->
+  <section class="screen" id="s-meal">
+    <h1>明天想吃哪一盒？</h1>
+    <p class="lead">每份 130 元，主菜三選一，或交給今日盲盒</p>
+    <div class="meals">
+      <button class="meal" data-m="A"><b>A 紅肉</b><span>牛・豬</span></button>
+      <button class="meal" data-m="B"><b>B 白肉</b><span>雞・魚・海鮮</span></button>
+      <button class="meal" data-m="C"><b>C 蔬食</b><span>當季蔬食</span></button>
+      <button class="meal" data-m="M"><b>今日盲盒</b><span>打開才揭曉</span></button>
+    </div>
+    <p class="foot">選好後，送你一個今日盲盒</p>
+  </section>
+
+  <!-- ② 選盒 -->
+  <section class="screen" id="s-grid">
+    <h1>今天的盲盒，你挑哪一個？</h1>
+    <p class="lead">點一個盒子，看看今天遇見什麼。</p>
+    <div class="grid" id="grid"></div>
+    <p class="foot">每支手機可開 1 盒・重新整理不會重抽</p>
+  </section>
+
+  <!-- ③ 開盒 -->
+  <section class="screen" id="s-open">
+    <h1>拆開它！</h1>
+    <p class="lead">金色束帶正在彈開…</p>
+    <div class="stage"><div class="big" id="big"><div class="rib"></div></div></div>
+    <p class="foot">盒身抖動 → 束帶彈開 → 翻出獎勵卡</p>
+  </section>
+
+  <!-- ④ 揭曉 + 一題 -->
+  <section class="screen" id="s-result">
+    <h1>恭喜獲得！</h1>
+    <p class="cong">CONGRATULATIONS</p>
+    <div class="card" id="card"></div>
+    <div class="q">
+      <p>如果明天還能再開一次盲盒，<br>你會再打開 LINE 嗎？</p>
+      <div class="opts">
+        <button class="opt" data-a="yes">會</button>
+        <button class="opt" data-a="maybe">看心情</button>
+        <button class="opt" data-a="no">不會</button>
+      </div>
+      <div class="thanks" id="thanks"></div>
+    </div>
+    <p class="foot" id="note"></p>
+  </section>
+</div>
+
+<script>
+/* ===== 設定：改文案、機率、網址只改這一區 ===== */
+var CONFIG = {
+  VERSION: 'v1.1 2026-12-02',
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',          // 貼上 Apps Script「網頁應用程式」網址（…/exec）；留空就不記錄，遊戲照常可玩
+  LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
+  CO2: '[減碳克數]',      // 團隊確認的減碳估算數字
+  NOTE: '請截圖並出示給講者核銷',
+  PRIZES: [
+    // weight = 權重（加總 100）；badge 兩行字；why = 講者要帶的黏著機制
+    {id:'P85',   weight:28, badge:['15%','OFF'], name:'下一單 85 折體驗券', why:'第一餐吃完，就有理由再來第二次。'},
+    {id:'RET20', weight:17, badge:['+20','元'],  name:'還盒加碼 20 元',     why:'每次還盒，都是一次回店。'},
+    {id:'STAMP', weight:15, badge:['1','點'],    name:'還盒集點卡・先蓋 1 點', why:'歸還 10 次，換一份免費餐。'},
+    {id:'IDEA',  weight:10, badge:['投稿','資格'], name:'菜單投稿資格',       why:'你投稿的菜可能上架，入選送 20 點。'},
+    {id:'ECO',   weight:27, badge:['減碳','勇者'], name:'減碳小勇者徽章',     why:'本次減碳約 {CO2} g CO₂e（估算）。'},
+    {id:'CHEF',  weight:3,  badge:['主廚','隱藏'], name:'主廚隱藏版',         why:'請上台，用下面的密碼打開密碼盒！', chef:true}
+  ]
+};
+/* ========================================== */
+
+var KEY = 'bento_roadshow_v1';
+var mem = {};               // 無法使用儲存時，退回本次畫面內鎖定
+function load(){ try{ var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : {}; }catch(e){ return mem; } }
+function save(st){ mem = st; try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+
+function rand(n){ // 0..n-1
+  try{ var a = new Uint32Array(1); crypto.getRandomValues(a); return Math.floor(a[0] / 4294967296 * n); }
+  catch(e){ return Math.floor(Math.random() * n); }
+}
+function draw(){
+  var total = 0, i;
+  for(i = 0; i < CONFIG.PRIZES.length; i++) total += CONFIG.PRIZES[i].weight;
+  var r = rand(total);
+  for(i = 0; i < CONFIG.PRIZES.length; i++){ r -= CONFIG.PRIZES[i].weight; if(r < 0) return CONFIG.PRIZES[i]; }
+  return CONFIG.PRIZES[0];
+}
+function code4(){ var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = ''; for(var i=0;i<4;i++) s += c[rand(c.length)]; return s; }
+function pin4(){ var s = ''; for(var i=0;i<4;i++) s += rand(10); return s; }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function stamp(d){ return d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
+function findPrize(id){ for(var i=0;i<CONFIG.PRIZES.length;i++) if(CONFIG.PRIZES[i].id===id) return CONFIG.PRIZES[i]; return CONFIG.PRIZES[0]; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+var st = load();
+if(!st.dev){ st.dev = 'd' + Date.now().toString(36) + code4(); save(st); }
+
+function send(type, value){ // 匿名事件：只有隨機裝置代號、類型、選項
+  if(!CONFIG.ENDPOINT) return;
+  try{
+    fetch(CONFIG.ENDPOINT, {method:'POST', mode:'no-cors', keepalive:true,
+      headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify({d:st.dev, t:type, v:value})}).catch(function(){});
+  }catch(e){}
+}
+
+var FACE = '<svg viewBox="0 0 60 36" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="2" y="2" width="56" height="32" rx="9"/><circle cx="21" cy="14" r="1.6" fill="#fff"/><circle cx="39" cy="14" r="1.6" fill="#fff"/><path d="M22 22q8 7 16 0"/></svg>';
+
+function show(id){
+  var s = document.querySelectorAll('.screen');
+  for(var i=0;i<s.length;i++) s[i].classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+function buzz(){ try{ if(navigator.vibrate) navigator.vibrate([60,40,60]); }catch(e){} }
+
+function renderResult(){
+  var p = findPrize(st.prize);
+  var card = document.getElementById('card');
+  card.className = 'card' + (p.chef ? ' chef' : '');
+  var why = p.why.replace('{CO2}', esc(CONFIG.CO2));
+  var pinLabel = p.chef ? '台上密碼盒的密碼' : '你的取餐密碼（示意）・取餐格 ' + st.slot + ' 號';
+  card.innerHTML =
+    '<div class="prize"><div class="badge">' + esc(p.badge[0]) + '<small>' + esc(p.badge[1]) + '</small></div>' +
+    '<div><div class="pname">' + esc(p.name) + '</div><div class="meta">核銷碼 BT-' + esc(st.code) + '<br>' + esc(st.time) + '</div></div></div>' +
+    '<div class="why">' + why + '</div>' +
+    '<div class="pick"><div><div class="lbl">' + pinLabel + '</div><div class="lbl">' + (p.chef ? '上台輸入這組密碼就能開盒' : '到店輸入密碼就能開格取餐') + '</div></div>' +
+    '<div class="pin">' + esc(p.chef ? CONFIG.LOCK_CODE : st.pin) + '</div></div>';
+  document.getElementById('note').textContent = CONFIG.NOTE;
+  markAnswer();
+  show('s-result');
+}
+
+function markAnswer(){
+  var b = document.querySelectorAll('.opt');
+  for(var i=0;i<b.length;i++){
+    b[i].classList.toggle('sel', b[i].getAttribute('data-a') === st.answer);
+    b[i].disabled = !!st.answer;
+  }
+  document.getElementById('thanks').textContent = st.answer ? '謝謝！請看大螢幕的即時數字' : '';
+}
+
+// 選餐
+var meals = document.querySelectorAll('.meal');
+for(var i=0;i<meals.length;i++){
+  meals[i].onclick = function(){
+    st.meal = this.getAttribute('data-m'); save(st); send('meal', st.meal); show('s-grid');
+  };
+}
+
+// 九宮格
+var LABELS = ['盲盒','主廚隱藏版','盲盒','盲盒','盲盒','減碳輕食箱','盲盒','盲盒','盲盒'];
+var grid = document.getElementById('grid'), opening = false;
+for(var k=0;k<9;k++){
+  var b = document.createElement('button');
+  b.className = 'box'; b.innerHTML = FACE + '<i>' + LABELS[k] + '</i>';
+  b.onclick = function(){
+    if(opening || st.prize) return;
+    opening = true;
+    var p = draw();                      // 點擊當下決定結果
+    st.prize = p.id; st.code = code4(); st.pin = pin4(); st.slot = 1 + rand(12);
+    st.time = stamp(new Date()); save(st); send('prize', p.id);
+    document.getElementById('big').insertAdjacentHTML('beforeend', FACE);
+    show('s-open'); buzz();
+    var reduce = false; try{ reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+    setTimeout(function(){ buzz(); renderResult(); }, reduce ? 300 : 2100);
+  };
+  grid.appendChild(b);
+}
+
+// 一題
+var opts = document.querySelectorAll('.opt');
+for(var j=0;j<opts.length;j++){
+  opts[j].onclick = function(){
+    if(st.answer) return;
+    st.answer = this.getAttribute('data-a'); save(st); send('answer', st.answer); markAnswer();
+  };
+}
+
+// 隱藏重置：連點品牌標誌 3 下（彩排用）
+var taps = 0, tapTimer = null;
+document.getElementById('brand').onclick = function(){
+  taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function(){ taps = 0; }, 800);
+  if(taps >= 3){ taps = 0; var dev = st.dev; st = {dev:dev}; save(st); opening = false; show('s-meal'); }
+};
+
+// 進入畫面
+if(st.prize) renderResult(); else if(st.meal) show('s-grid'); else show('s-meal');
+</script>
+</body>
+</html>
