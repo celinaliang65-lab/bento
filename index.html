@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜路演互動盲盒頁  版本 v3.3（2026-12-03）關於我們＝PPT 風翻書（真實翻頁＋團隊合照）、分享給朋友、盲盒改圍裙色；選單每格不同頁面：?page=box／order／ticket／stamp／idea／about -->
+<!-- 盒你一起｜路演互動盲盒頁  版本 v3.4（2026-12-03）菜單投稿改成食譜投稿（做法＋照片）；v3.3：關於我們＝PPT 風翻書（真實翻頁＋團隊合照）、分享給朋友、盲盒改圍裙色；選單每格不同頁面：?page=box／order／ticket／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -110,6 +110,15 @@ h1{font-size:23px;text-align:center;margin-bottom:8px}
 label.f{display:block;font-size:13px;color:var(--sub);margin:8px 0 4px}
 input.f{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #C9C2B3;border-radius:10px;background:#fff;color:var(--ink)}
 input.f:focus{outline:none;border-color:var(--main)}
+.f-row{display:flex;justify-content:space-between;align-items:baseline}
+.cnt{font-size:12px;color:var(--sub)}
+textarea.f{width:100%;font:inherit;font-size:16px;line-height:1.6;padding:10px 12px;border:1.5px solid #C9C2B3;border-radius:10px;background:#fff;color:var(--ink);resize:vertical;min-height:132px}
+textarea.f:focus{outline:none;border-color:var(--main)}
+.photo-pick{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:96px;border:1.5px dashed #C9C2B3;border-radius:12px;background:var(--bg);color:var(--main);font-weight:700;font-size:15px;cursor:pointer;overflow:hidden;position:relative}
+.photo-pick img{width:100%;max-height:220px;object-fit:cover;display:block}
+.photo-x{display:none;margin-top:6px;font-size:13px;color:var(--sub);background:none;border:0;text-decoration:underline;cursor:pointer}
+.recipe{text-align:left;background:var(--bg);border-radius:10px;padding:12px;margin-top:10px;font-size:14px;line-height:1.7;white-space:pre-line}
+.recipe img{width:100%;border-radius:8px;margin-top:8px}
 .err{color:#B45A4A;font-size:13px;min-height:18px;margin-top:6px}
 .stf__parent{position:relative;display:block;box-sizing:border-box;transform:translateZ(0);touch-action:pan-y}
 .stf__parent canvas{position:absolute;width:100%;height:100%;left:0;top:0}
@@ -249,19 +258,26 @@ input.f:focus{outline:none;border-color:var(--main)}
   <!-- ⑦ 菜單投稿（?page=idea） -->
   <section class="screen" id="s-idea">
     <div class="ptitle">菜單投稿</div>
+    <div class="lbl" style="text-align:center;margin:-6px 0 12px">你來設計一道菜！說說怎麼做，主廚幫你做出來</div>
     <div class="blk" id="idea-form">
-      <label class="f" for="i-name">我想吃…（12 字內）</label>
-      <input class="f" id="i-name" maxlength="12" placeholder="例：蒜香松阪豬">
-      <label class="f" for="i-why">為什麼？（一句話，可不填）</label>
-      <input class="f" id="i-why" maxlength="20" placeholder="例：下飯又不油">
+      <label class="f" for="i-name">菜名 <span style="color:#B45A4A">*</span></label>
+      <input class="f" id="i-name" maxlength="15" placeholder="例：蒜香松阪豬">
+      <label class="f" for="i-ing">主要食材</label>
+      <input class="f" id="i-ing" maxlength="40" placeholder="例：松阪豬、蒜頭、青蔥、醬油">
+      <div class="f-row"><label class="f" for="i-how">簡單做法 <span style="color:#B45A4A">*</span></label><span class="cnt" id="i-cnt">0 / 200</span></div>
+      <textarea class="f" id="i-how" maxlength="200" placeholder="例：&#10;1. 松阪豬切片，用醬油和蒜末醃 10 分鐘&#10;2. 熱鍋煎到兩面金黃&#10;3. 撒上青蔥就完成"></textarea>
+      <label class="f" for="i-why">為什麼推薦這道菜？</label>
+      <input class="f" id="i-why" maxlength="30" placeholder="例：下飯又不油，小孩也愛吃">
+      <label class="f">照片或手繪稿（可不附）</label>
+      <label class="photo-pick" id="i-pick"><input type="file" id="i-file" accept="image/*" style="display:none"><span id="i-pick-txt">📷 上傳照片或手繪稿</span></label>
+      <button class="photo-x" id="i-photo-x">移除照片</button>
       <div class="err" id="i-err"></div>
       <button class="btn wide" id="i-send">送出投稿</button>
     </div>
     <div class="blk" id="idea-done" style="display:none;text-align:center">
-      <div class="val">收到你的點子了！</div>
-      <div class="big-num" style="font-size:22px;margin:8px 0" id="i-show"></div>
-      <div class="lbl">看看大螢幕，你的菜名會出現在上面</div>
-      <div class="lbl">入選送 20 點，新菜上架時第一個通知你試吃</div>
+      <div class="val">收到你的菜單了！</div>
+      <div class="lbl" style="margin-top:4px">主廚和營養師會試做看看，入選送 20 點，上架時第一個通知你試吃</div>
+      <div class="recipe" id="i-show"></div>
     </div>
     <div class="lbl" style="text-align:center;margin-top:6px">主廚＋營養師每週審核一次・每支手機限投 1 則</div>
     <a class="golink" href="?page=box">去開今日盲盒 →</a>
@@ -311,7 +327,7 @@ input.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、機率、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v3.3 2026-12-03',
+  VERSION: 'v3.4 2026-12-03',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID（分享給朋友要用）
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 看板網址；留空就不記錄，遊戲照常可玩
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
@@ -355,13 +371,16 @@ function $(id){ return document.getElementById(id); }
 var st = load();
 if(!st.dev){ st.dev = 'd' + Date.now().toString(36) + code4(); save(st); }
 
-function send(type, value){ // 匿名事件：只有隨機裝置代號、類型、選項
-  if(!CONFIG.ENDPOINT) return;
+function send(type, value, extra, done){ // 匿名事件：只有隨機裝置代號、類型、選項（投稿另外帶食譜內容與照片）
+  if(!CONFIG.ENDPOINT){ if(done) done(); return; }
+  var body = {d:st.dev, t:type, v:value};
+  if(extra) for(var k in extra) body[k] = extra[k];
+  var big = !!extra;   // 有照片時資料較大，不能用 keepalive（上限 64KB）
   try{
-    fetch(CONFIG.ENDPOINT, {method:'POST', mode:'no-cors', keepalive:true,
-      headers:{'Content-Type':'text/plain'},
-      body: JSON.stringify({d:st.dev, t:type, v:value})}).catch(function(){});
-  }catch(e){}
+    fetch(CONFIG.ENDPOINT, {method:'POST', mode:'no-cors', keepalive:!big,
+      headers:{'Content-Type':'text/plain'}, body: JSON.stringify(body)})
+      .then(function(){ if(done) done(); }, function(){ if(done) done(false); });
+  }catch(e){ if(done) done(false); }
 }
 
 var FACE = '<svg viewBox="0 0 60 36" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="2" y="2" width="56" height="32" rx="9"/><circle cx="20" cy="14" r="1.8" fill="currentColor"/><circle cx="40" cy="14" r="1.8" fill="currentColor"/><path d="M22 22q8 7 16 0"/></svg>';
@@ -547,17 +566,67 @@ $('invite').onclick = function(){
 // ⑦ 菜單投稿
 function hasBad(t){ t = t.toLowerCase().replace(/\s/g,''); for(var i=0;i<CONFIG.BAD_WORDS.length;i++) if(t.indexOf(CONFIG.BAD_WORDS[i]) >= 0) return true; return false; }
 function renderIdea(){
-  if(st.idea){ $('idea-form').style.display = 'none'; $('idea-done').style.display = 'block'; $('i-show').textContent = st.idea; }
+  if(st.idea){
+    $('idea-form').style.display = 'none'; $('idea-done').style.display = 'block';
+    var r = st.idea, t = r.name + (r.ing ? '\n食材：' + r.ing : '') + '\n\n' + r.how + (r.why ? '\n\n推薦原因：' + r.why : '');
+    $('i-show').textContent = t;
+    if(r.thumb){ var im = document.createElement('img'); im.src = r.thumb; $('i-show').appendChild(im); }
+  }
   show('s-idea', 0);
 }
+var photoData = '';
+function shrinkImage(file, max, q, cb){   // 照片在手機上先縮小，再送出
+  var rd = new FileReader();
+  rd.onload = function(){
+    var im = new Image();
+    im.onload = function(){
+      var k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', q));
+    };
+    im.onerror = function(){ cb(''); };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(file);
+}
+function fileChanged(){
+  var f = this.files && this.files[0]; if(!f) return;
+  $('i-pick-txt').textContent = '處理中…';
+  shrinkImage(f, 1000, 0.75, function(d){
+    if(!d){ $('i-pick-txt').textContent = '📷 這張照片讀不到，換一張試試'; return; }
+    photoData = d;
+    $('i-pick').innerHTML = '<img alt="投稿照片預覽" src="' + d + '">';
+    $('i-photo-x').style.display = 'inline-block';
+  });
+}
+function resetPick(){
+  $('i-pick').innerHTML = '<input type="file" id="i-file" accept="image/*" style="display:none"><span id="i-pick-txt">📷 上傳照片或手繪稿</span>';
+  $('i-file').onchange = fileChanged;
+}
+$('i-file').onchange = fileChanged;
+$('i-photo-x').onclick = function(){ photoData = ''; resetPick(); this.style.display = 'none'; };
+$('i-how').oninput = function(){ $('i-cnt').textContent = this.value.length + ' / 200'; $('i-err').textContent = ''; };
+$('i-name').oninput = $('i-why').oninput = $('i-ing').oninput = function(){ $('i-err').textContent = ''; };
 $('i-send').onclick = function(){
-  var name = $('i-name').value.trim(), why = $('i-why').value.trim();
-  if(!name){ $('i-err').textContent = '先寫下你想吃的菜名'; return; }
-  if(hasBad(name) || hasBad(why)){ $('i-err').textContent = '換個說法試試看 🙂'; return; }
-  st.idea = name; save(st);
-  send('idea', why ? name + '｜' + why : name); buzz(); renderIdea();
+  var name = $('i-name').value.trim(), ing = $('i-ing').value.trim(), how = $('i-how').value.trim(), why = $('i-why').value.trim();
+  if(!name){ $('i-err').textContent = '先寫下菜名'; return; }
+  if(how.length < 5){ $('i-err').textContent = '簡單寫一下怎麼做，例如步驟 1、2、3'; return; }
+  if(hasBad(name) || hasBad(ing) || hasBad(how) || hasBad(why)){ $('i-err').textContent = '換個說法試試看 🙂'; return; }
+  var btn = this; btn.disabled = true; btn.textContent = photoData ? '上傳中，請稍等…' : '送出中…';
+  var thumbDone = function(thumb){
+    send('idea', why ? name + '｜' + why : name, {name:name, ing:ing, how:how, why:why, img:photoData}, function(){
+      st.idea = {name:name, ing:ing, how:how, why:why, thumb:thumb}; save(st);
+      buzz(); renderIdea();
+    });
+  };
+  if(photoData){   // 存一張小縮圖在手機上，送出後的確認畫面用
+    var im = new Image(); im.onload = function(){ var c = document.createElement('canvas'), k = 360 / Math.max(im.width, im.height);
+      c.width = Math.round(im.width * Math.min(1,k)); c.height = Math.round(im.height * Math.min(1,k));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); thumbDone(c.toDataURL('image/jpeg', 0.6)); };
+    im.src = photoData;
+  } else thumbDone('');
 };
-$('i-name').oninput = $('i-why').oninput = function(){ $('i-err').textContent = ''; };
 
 // 進入畫面：依網址的 page= 決定（LIFF 會把參數放在 liff.state 裡）
 function pageParam(){
