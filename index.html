@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜路演互動盲盒頁  版本 v3.4（2026-12-03）菜單投稿改成食譜投稿（做法＋照片）；v3.3：關於我們＝PPT 風翻書（真實翻頁＋團隊合照）、分享給朋友、盲盒改圍裙色；選單每格不同頁面：?page=box／order／ticket／stamp／idea／about -->
+<!-- 盒你一起｜路演互動盲盒頁  版本 v3.5（2026-12-03）盲盒改淺圍裙藍、束帶鮮黃、波浪抖動；v3.4：菜單投稿改成食譜投稿（做法＋照片）；v3.3：關於我們＝PPT 風翻書（真實翻頁＋團隊合照）、分享給朋友、盲盒改圍裙色；選單每格不同頁面：?page=box／order／ticket／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -13,8 +13,9 @@
   --line:#EAE4D7;      /* 進度列底、虛線 */
   --ink:#2B3340;       /* 主要文字 */
   --sub:#6B7280;       /* 次要文字 */
-  --box:#8499AE;       /* 盲盒 霧藍＝圍裙／PPT 封面色 */
-  --ribbon:#D8B476;    /* 束帶 淡金 */
+  --box:#97AABB;       /* 盲盒 淺霧藍＝圍裙亮面的顏色 */
+  --cover:#8499AE;     /* 翻書封面＝PPT 封面色 */
+  --ribbon:#EDBF4C;    /* 束帶 鮮黃 */
   --face:#F1EADB;      /* 笑臉線條 米白 */
   --book:#E3E9F0;      /* 翻書封面 淺藍 */
   --main:#6D8299;      /* 按鈕、進度 */
@@ -57,17 +58,20 @@ h1{font-size:23px;text-align:center;margin-bottom:8px}
 
 /* ② 開盲盒 */
 .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px;margin:6px 8px 0}
-.box{position:relative;aspect-ratio:.72/1;background:var(--box);border:0;border-radius:16px;cursor:pointer;animation:float 3s ease-in-out infinite;transition:opacity .4s,transform .3s;padding:0;font:inherit}
-.box:nth-child(3n+2){animation-delay:.5s}.box:nth-child(3n){animation-delay:1s}
-.box:nth-child(n+4){animation-duration:3.4s}.box:nth-child(n+7){animation-duration:2.8s}
+.box{position:relative;aspect-ratio:.72/1;background:var(--box);border:0;border-radius:16px;cursor:pointer;animation:wave 2.4s ease-in-out infinite;transform-origin:50% 100%;transition:opacity .4s,transform .3s;padding:0;font:inherit}
+/* 波浪：每個盒子依序晚一點跳，像一道波浪從左上傳到右下 */
+.box:nth-child(2){animation-delay:.12s}.box:nth-child(3){animation-delay:.24s}.box:nth-child(4){animation-delay:.24s}.box:nth-child(5){animation-delay:.36s}
+.box:nth-child(6){animation-delay:.48s}.box:nth-child(7){animation-delay:.48s}.box:nth-child(8){animation-delay:.6s}.box:nth-child(9){animation-delay:.72s}
 .box .rib{position:absolute;left:50%;top:0;bottom:0;width:16%;margin-left:-8%;background:var(--ribbon)}
 .box .fc2{position:absolute;left:50%;top:34%;width:62%;transform:translateX(-50%);color:var(--face)}
 .box .fc2 svg{width:100%;display:block}
 .box i{position:absolute;left:0;right:0;bottom:9%;color:var(--face);font-style:normal;font-size:12px;font-weight:700;text-align:center}
-.box.pick{animation:shake .45s ease-in-out 3;z-index:2}
+.box.pick{animation:jelly .5s ease-in-out 3;z-index:2}
 .box.pick .rib{animation:pop .6s 1.1s forwards}
 .box.dim{opacity:.3;animation:none}
 @keyframes float{50%{transform:translateY(-8px)}}
+@keyframes wave{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-9px) rotate(-3deg)}40%{transform:translateY(0) rotate(2deg)}55%{transform:translateY(-3px) rotate(0)}70%{transform:translateY(0)}}
+@keyframes jelly{0%,100%{transform:scale(1.12,1.12)}25%{transform:scale(1.24,.98) rotate(-4deg)}50%{transform:scale(1.02,1.24) rotate(3deg)}75%{transform:scale(1.18,1.04) rotate(-2deg)}}
 @keyframes shake{0%,100%{transform:rotate(0) scale(1.12)}25%{transform:rotate(-7deg) scale(1.12)}75%{transform:rotate(7deg) scale(1.12)}}
 @keyframes pop{to{transform:translate(40px,-80px) rotate(24deg);opacity:0}}
 
@@ -131,7 +135,7 @@ textarea.f:focus{outline:none;border-color:var(--main)}
 .pg .gut{position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(84,106,130,.16),rgba(84,106,130,0))}
 .pg .edge{position:absolute;right:0;top:0;bottom:0;width:5px;background:repeating-linear-gradient(90deg,#fff 0 1px,#E5DFD2 1px 2px)}
 .pg .ft{position:absolute;left:30px;right:22px;bottom:14px;display:flex;justify-content:space-between;font-size:10px;color:#9aa0a8}
-.pg .sec{font-size:34px;font-weight:300;color:var(--box);line-height:1}
+.pg .sec{font-size:34px;font-weight:300;color:var(--cover);line-height:1}
 .pg h3{font-size:19px;margin:6px 0 12px}
 .pg .tx{font-size:14px;line-height:1.85}
 .pg .card{background:#fff;border:1px solid #E5E0D6;border-radius:10px;padding:10px 12px;margin-top:8px}
@@ -140,7 +144,7 @@ textarea.f:focus{outline:none;border-color:var(--main)}
 .pg .card .d{font-size:12px;color:#5b616b}
 .pg .chip{border-radius:8px;padding:8px 10px;margin-top:7px;font-size:12px;line-height:1.5}
 .pg .chip b{display:block;font-size:13px;color:var(--main)}
-.pg.cv{background:var(--box)}
+.pg.cv{background:var(--cover)}
 .pg.cv .spine{position:absolute;left:0;top:0;bottom:0;width:9%;background:#546A82}
 .pg.cv .card2{position:absolute;left:19%;right:9%;top:13%;bottom:17%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px}
 .pg.cv .card2 .cfc{width:70px;color:#546A82;margin-bottom:12px}
@@ -327,7 +331,7 @@ textarea.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、機率、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v3.4 2026-12-03',
+  VERSION: 'v3.5 2026-12-03',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID（分享給朋友要用）
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 看板網址；留空就不記錄，遊戲照常可玩
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
