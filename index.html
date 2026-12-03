@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜路演互動盲盒頁  版本 v2.0（2026-12-03）淡色、三步驟、180 元、模擬還盒、新獎池 -->
+<!-- 盒你一起｜路演互動盲盒頁  版本 v2.1（2026-12-03）小便當集點卡、投票按鈕大小不同、「不會」逃跑三次 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -74,18 +74,22 @@ h1{font-size:23px;text-align:center;margin-bottom:8px}
 .pin{background:var(--pinBg);text-align:center}
 .pin .num{font-size:28px;font-weight:800;letter-spacing:6px;font-variant-numeric:tabular-nums;margin:2px 0}
 .pin.chef{background:var(--chefBg)}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}
-.dots i{aspect-ratio:1;border-radius:50%;border:1.5px dashed #C9C2B3}
-.dots i.on{background:var(--green);border:0}
-.dots i.last{border-color:var(--ribbon)}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 4px;margin:8px 0 6px;justify-items:center}
+.dots svg{width:100%;max-width:44px;height:auto;display:block}
+.dots .pop{animation:pop2 .5s ease-out}
+@keyframes pop2{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .btn{border:0;border-radius:10px;background:var(--main);color:#fff;font:inherit;font-weight:700;font-size:14px;padding:8px 14px;cursor:pointer}
 .btn:disabled{background:#fff;color:#9aa0a8;border:1px solid #C9C2B3;cursor:default}
-.ok{color:var(--okText);font-weight:700;font-size:13px;min-height:18px}
+.ok{color:var(--okText);font-weight:700;font-size:13px;min-height:18px;white-space:nowrap;flex:none}
 .q p{font-size:15px;font-weight:700;margin:6px 0 8px;text-align:center}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.opt{border:1.5px solid var(--main);background:#fff;color:var(--main);border-radius:10px;padding:10px 4px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-.opt.sel{background:var(--main);color:#fff}
+.opts{position:relative;height:92px;transition:height .25s}
+.opts.run{height:138px}
+.opt{position:absolute;border:1.5px solid var(--main);background:#fff;color:var(--main);border-radius:12px;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;transition:left .25s,top .25s}
+.opt[data-a=yes]{left:0;top:0;width:52%;height:86px;font-size:17px}
+.opt[data-a=maybe]{left:55%;top:11px;width:27%;height:64px;font-size:14px}
+.opt[data-a=no]{left:85%;top:24px;width:15%;height:40px;font-size:12px;border-color:#C9C2B3;color:#9aa0a8}
+.opt.sel{background:var(--main);color:#fff;border-color:var(--main)}
 .opt:disabled{cursor:default}
 .thanks{text-align:center;font-size:13px;color:var(--okText);font-weight:700;margin-top:8px;min-height:18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -125,13 +129,13 @@ h1{font-size:23px;text-align:center;margin-bottom:8px}
     <div class="blk">
       <div class="row"><div class="val" style="font-size:15px;margin:0">還盒集點卡　<span id="r-pts"></span> / 10</div><button class="btn" id="ret">模擬還盒</button></div>
       <div class="dots" id="dots"></div>
-      <div class="row"><div class="lbl">集滿 10 點，換一份免費餐</div><div class="ok" id="r-ok"></div></div>
+      <div class="row"><div class="lbl">顏色＝那次吃的餐，集滿 10 個換免費餐</div><div class="ok" id="r-ok"></div></div>
     </div>
     <div class="q">
       <p>明天還會再打開 LINE 嗎？</p>
-      <div class="opts">
-        <button class="opt" data-a="yes">會</button>
-        <button class="opt" data-a="maybe">看心情</button>
+      <div class="opts" id="opts">
+        <button class="opt" data-a="yes"><span class="fc" data-f="happy"></span>會！</button>
+        <button class="opt" data-a="maybe"><span class="fc" data-f="meh"></span>看心情</button>
         <button class="opt" data-a="no">不會</button>
       </div>
       <div class="thanks" id="thanks"></div>
@@ -143,7 +147,7 @@ h1{font-size:23px;text-align:center;margin-bottom:8px}
 <script>
 /* ===== 設定：改文案、機率、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v2.0 2026-12-03',
+  VERSION: 'v2.1 2026-12-03',
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 看板網址；留空就不記錄，遊戲照常可玩
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
   CO2: '',               // 減碳估算克數，例如 '120'；留空就不顯示
@@ -222,9 +226,19 @@ function renderResult(){
   show('s-result', 3);
 }
 
-function renderStamps(){
+var MEAL_COLOR = {A:'--mealA', B:'--mealB', C:'--mealC', M:'--mealM'};
+function bento(fill, dashed){
+  if(dashed) return '<svg viewBox="0 0 40 30"><rect x="2" y="3" width="36" height="24" rx="7" fill="none" stroke="' + fill + '" stroke-width="1.8" stroke-dasharray="4 3"/></svg>';
+  return '<svg viewBox="0 0 40 30"><rect x="2" y="3" width="36" height="24" rx="7" fill="' + fill + '"/><rect x="17" y="3" width="6" height="24" fill="#F3EEE2" opacity=".75"/>' +
+    '<circle cx="11" cy="13" r="1.6" fill="#fff"/><circle cx="29" cy="13" r="1.6" fill="#fff"/><path d="M10 18q4 4 8 0M22 18q4 4 8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+}
+function renderStamps(justAdded){
   var p = findPrize(st.prize), pts = p.pts + (st.returned ? 1 : 0), h = '';
-  for(var i=1;i<=10;i++) h += '<i class="' + (i <= pts ? 'on' : (i === 10 ? 'last' : '')) + '"></i>';
+  var col = 'var(' + (MEAL_COLOR[st.meal] || '--mealB') + ')';
+  for(var i=1;i<=10;i++){
+    if(i <= pts) h += '<span' + (justAdded && i === pts ? ' class="pop"' : '') + '>' + bento(col) + '</span>';
+    else h += '<span>' + bento(i === 10 ? 'var(--ribbon)' : '#C9C2B3', true) + '</span>';
+  }
   $('dots').innerHTML = h;
   $('r-pts').textContent = pts;
   $('ret').disabled = !!st.returned;
@@ -232,13 +246,25 @@ function renderStamps(){
   $('r-ok').textContent = st.returned ? '已退 50 元' : '';
 }
 
+var FACES = {
+  happy:'<svg width="34" height="24" viewBox="0 0 40 28"><rect x="2" y="2" width="36" height="24" rx="7" fill="var(--mealB)"/><circle cx="13" cy="11" r="2" fill="#fff"/><circle cx="27" cy="11" r="2" fill="#fff"/><path d="M13 17q7 6 14 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+  meh:'<svg width="24" height="17" viewBox="0 0 40 28"><rect x="2" y="2" width="36" height="24" rx="7" fill="#C9D3DE"/><circle cx="13" cy="11" r="2" fill="#fff"/><circle cx="27" cy="11" r="2" fill="#fff"/><path d="M14 18h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'
+};
+var fcs = document.querySelectorAll('.fc');
+for(var f=0;f<fcs.length;f++) fcs[f].innerHTML = FACES[fcs[f].getAttribute('data-f')];
+var RUN_POS = [['80%','96px'],['4%','96px'],['42%','96px']];   // 逃跑位置：按鈕下方空白處，不會蓋到其他按鈕
+var RUN_MSG = ['欸～別走嘛','真的不會嗎？','好啦，最後一次'];
+var runs = 0;
 function markAnswer(){
   var b = document.querySelectorAll('.opt');
   for(var i=0;i<b.length;i++){
     b[i].classList.toggle('sel', b[i].getAttribute('data-a') === st.answer);
     b[i].disabled = !!st.answer;
   }
-  $('thanks').textContent = st.answer ? '謝謝！請看大螢幕的即時數字' : '';
+  if(st.answer){
+    var no = document.querySelector('.opt[data-a=no]'); no.style.left = ''; no.style.top = ''; $('opts').classList.remove('run');
+    $('thanks').textContent = st.answer === 'no' ? '好吧，尊重你的選擇！請看大螢幕' : '謝謝！請看大螢幕的即時數字';
+  } else $('thanks').textContent = '';
 }
 
 // ① 選餐
@@ -269,7 +295,7 @@ big.onclick = function(){
 // ③ 模擬還盒
 $('ret').onclick = function(){
   if(st.returned || !st.prize) return;
-  st.returned = true; save(st); send('return', '1'); buzz(); renderStamps();
+  st.returned = true; save(st); send('return', '1'); buzz(); renderStamps(true);
 };
 
 // ③ 一題
@@ -277,6 +303,11 @@ var opts = document.querySelectorAll('.opt');
 for(var j=0;j<opts.length;j++){
   opts[j].onclick = function(){
     if(st.answer) return;
+    if(this.getAttribute('data-a') === 'no' && runs < 3){   // 「不會」先逃跑三次，第 4 次才按得到
+      $('opts').classList.add('run');
+      this.style.left = RUN_POS[runs][0]; this.style.top = RUN_POS[runs][1];
+      $('thanks').textContent = RUN_MSG[runs]; runs++; return;
+    }
     st.answer = this.getAttribute('data-a'); save(st); send('answer', st.answer); markAnswer();
   };
 }
@@ -285,7 +316,7 @@ for(var j=0;j<opts.length;j++){
 var taps = 0, tapTimer = null;
 $('brand').onclick = function(){
   taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function(){ taps = 0; }, 800);
-  if(taps >= 3){ taps = 0; st = {dev:st.dev}; save(st); opening = false; big.classList.remove('shake'); show('s-meal', 1); }
+  if(taps >= 3){ taps = 0; runs = 0; st = {dev:st.dev}; save(st); opening = false; big.classList.remove('shake'); show('s-meal', 1); }
 };
 
 // 進入畫面
