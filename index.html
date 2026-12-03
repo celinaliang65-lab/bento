@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜路演互動盲盒頁  版本 v2.1（2026-12-03）小便當集點卡、投票按鈕大小不同、「不會」逃跑三次 -->
+<!-- 盒你一起｜路演互動盲盒頁  版本 v3.0（2026-12-03）選單每格不同頁面：?page=box／order／ticket／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -92,13 +92,36 @@ h1{font-size:23px;text-align:center;margin-bottom:8px}
 .opt.sel{background:var(--main);color:#fff;border-color:var(--main)}
 .opt:disabled{cursor:default}
 .thanks{text-align:center;font-size:13px;color:var(--okText);font-weight:700;margin-top:8px;min-height:18px}
+.ptitle{font-size:22px;font-weight:700;text-align:center;margin:4px 0 14px}
+.big-num{font-size:40px;font-weight:800;color:var(--main);text-align:center}
+.big-num small{font-size:16px}
+.fam{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.fam span{background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13px}
+.qr{display:none;text-align:center;margin-top:10px}
+.qr svg{width:150px;height:150px;background:#fff;padding:8px;border-radius:10px}
+.wide{width:100%;margin-top:8px;padding:11px}
+.steps-list{font-size:14px;line-height:1.9;margin-top:4px}
+label.f{display:block;font-size:13px;color:var(--sub);margin:8px 0 4px}
+input.f{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #C9C2B3;border-radius:10px;background:#fff;color:var(--ink)}
+input.f:focus{outline:none;border-color:var(--main)}
+.err{color:#B45A4A;font-size:13px;min-height:18px;margin-top:6px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tiles .blk{margin:0;text-align:center}
+.tiles .n{font-size:30px;font-weight:800}
+.bar{display:grid;grid-template-columns:72px 1fr 26px;gap:6px;align-items:center;font-size:13px;font-weight:700;margin:6px 0}
+.bar .tk{height:14px;background:#EEE9DF;border-radius:7px;overflow:hidden}
+.bar .fl{height:100%;width:0;border-radius:7px;transition:width .6s}
+.top1{font-size:11px;background:#FBF1DC;color:#8a6a2a;border-radius:6px;padding:1px 5px;margin-left:4px}
+.idea-it{font-size:14px;font-weight:700;padding:5px 0;border-bottom:1px dashed #E5E0D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idea-it small{font-weight:400;color:var(--sub);margin-left:6px}
+.golink{display:block;text-align:center;color:var(--main);font-weight:700;font-size:14px;margin-top:14px;text-decoration:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="brand" id="brand">盒你一起 Bento Together</div>
-  <div class="steps"><span id="t1">1 選餐</span><span id="t2">2 開盲盒</span><span id="t3">3 結果</span></div>
+  <div class="steps" id="stepsbar"><span id="t1">1 選餐</span><span id="t2">2 開盲盒</span><span id="t3">3 結果</span></div>
 
   <!-- ① 選餐 -->
   <section class="screen" id="s-meal">
@@ -142,16 +165,97 @@ h1{font-size:23px;text-align:center;margin-bottom:8px}
     </div>
     <p class="foot" id="note"></p>
   </section>
+
+  <!-- ④ 我要訂餐（?page=order） -->
+  <section class="screen" id="s-order">
+    <div class="ptitle">我要訂餐</div>
+    <div class="pill" id="price2"></div>
+    <div class="meals" id="meals2">
+      <button class="meal" data-m="A"><b>A 紅肉</b><span>牛・豬</span></button>
+      <button class="meal" data-m="B"><b>B 白肉</b><span>雞・魚・海鮮</span></button>
+      <button class="meal" data-m="C"><b>C 蔬食</b><span>當季蔬食</span></button>
+      <button class="meal" data-m="M"><b>今日盲盒</b><span>打開才揭曉</span></button>
+    </div>
+    <p class="next">點一下就下單，扣 1 張餐券</p>
+  </section>
+  <section class="screen" id="s-order-done">
+    <div class="ptitle">訂單成立 ✓</div>
+    <div class="blk"><div class="lbl">你明天的餐</div><div class="val" id="o-meal"></div><div class="lbl">已使用 1 張餐券・每份 180 元（含餐盒 50 元，還盒退回）</div></div>
+    <div class="blk pin"><div class="lbl" id="o-pinlbl"></div><div class="num" id="o-pin"></div><div class="lbl">正式營運時，到店輸入就能開格取餐</div><div class="lbl">家人代取？把密碼轉給他就好</div></div>
+    <a class="golink" href="?page=box">想要驚喜？去開今日盲盒 →</a>
+  </section>
+
+  <!-- ⑤ 我的餐券（?page=ticket） -->
+  <section class="screen" id="s-ticket">
+    <div class="ptitle">我的餐券</div>
+    <div class="blk"><div class="lbl" style="text-align:center">還剩</div><div class="big-num"><span id="t-left"></span> <small>餐</small></div><div class="lbl" style="text-align:center">10 餐組合（示意）</div></div>
+    <div class="blk"><div class="val" style="font-size:15px;margin:0">一起用的家人</div>
+      <div class="fam"><span>你（付款人）</span><span>女兒</span><span>先生</span></div>
+      <button class="btn wide" id="invite">邀請家人加入</button>
+      <div class="qr" id="qr"><div id="qrsvg"></div><div class="lbl">一次性邀請碼・10 分鐘內有效（示意）</div><div class="lbl">家人用自己的 LINE 掃描就加入，一起用同一組餐券</div></div>
+    </div>
+    <div class="lbl" style="text-align:center;margin-top:6px">我們不問姓名、不問電話，只用 LINE 的匿名代號記錄</div>
+    <a class="golink" href="?page=order">用一張餐券訂明天的餐 →</a>
+  </section>
+
+  <!-- ⑥ 還盒集點（?page=stamp） -->
+  <section class="screen" id="s-stamp">
+    <div class="ptitle">還盒集點</div>
+    <div class="blk">
+      <div class="row"><div class="val" style="font-size:15px;margin:0">還盒集點卡　<span id="r-pts2"></span> / 10</div><button class="btn" id="ret2">模擬還盒</button></div>
+      <div class="dots" id="dots2"></div>
+      <div class="row"><div class="lbl" id="s-hint">顏色＝那次吃的餐，集滿 10 個換免費餐</div><div class="ok" id="r-ok2"></div></div>
+    </div>
+    <div class="blk"><div class="val" style="font-size:15px;margin:0">怎麼還盒</div>
+      <div class="steps-list">① 盒子帶到店門口回收口<br>② 讓回收口掃你 LINE 裡的取餐券<br>③ 投入盒子：退 50 元＋集 1 個小便當</div></div>
+    <a class="golink" href="?page=box">還沒訂餐？先去開今日盲盒 →</a>
+  </section>
+
+  <!-- ⑦ 菜單投稿（?page=idea） -->
+  <section class="screen" id="s-idea">
+    <div class="ptitle">菜單投稿</div>
+    <div class="blk" id="idea-form">
+      <label class="f" for="i-name">我想吃…（12 字內）</label>
+      <input class="f" id="i-name" maxlength="12" placeholder="例：蒜香松阪豬">
+      <label class="f" for="i-why">為什麼？（一句話，可不填）</label>
+      <input class="f" id="i-why" maxlength="20" placeholder="例：下飯又不油">
+      <div class="err" id="i-err"></div>
+      <button class="btn wide" id="i-send">送出投稿</button>
+    </div>
+    <div class="blk" id="idea-done" style="display:none;text-align:center">
+      <div class="val">收到你的點子了！</div>
+      <div class="big-num" style="font-size:22px;margin:8px 0" id="i-show"></div>
+      <div class="lbl">看看大螢幕，你的菜名會出現在上面</div>
+      <div class="lbl">入選送 20 點，新菜上架時第一個通知你試吃</div>
+    </div>
+    <div class="lbl" style="text-align:center;margin-top:6px">主廚＋營養師每週審核一次・每支手機限投 1 則</div>
+    <a class="golink" href="?page=box">去開今日盲盒 →</a>
+  </section>
+
+  <!-- ⑧ 關於我們＋現場看板（?page=about） -->
+  <section class="screen" id="s-about">
+    <div class="ptitle">盒你一起 Bento Together</div>
+    <div class="blk" style="font-size:14px;line-height:1.7">給下班很趕、又想吃健康的你。<br>每天四種選擇，用循環餐盒裝；吃飯不只是日常，而是每天值得期待的小事。</div>
+    <div class="row" style="margin:12px 2px 8px"><div class="val" style="font-size:16px;margin:0">現場即時看板</div><div class="lbl" id="b-up">連線中…</div></div>
+    <div class="tiles">
+      <div class="blk"><div class="lbl">參與人數</div><div class="n" id="b-people">–</div></div>
+      <div class="blk"><div class="lbl">已還盒</div><div class="n" id="b-ret" style="color:var(--okText)">–</div></div>
+    </div>
+    <div class="blk"><div class="lbl">大家明天想吃</div><div id="b-bars"></div></div>
+    <div class="blk"><div class="lbl">菜單投稿・最新 5 則（共 <span id="b-ic">0</span> 則）</div><div id="b-ideas"></div></div>
+    <a class="golink" href="?page=idea">我也要投稿 →</a>
+  </section>
 </div>
 
 <script>
 /* ===== 設定：改文案、機率、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v2.1 2026-12-03',
+  VERSION: 'v3.0 2026-12-03',
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 看板網址；留空就不記錄，遊戲照常可玩
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
   CO2: '',               // 減碳估算克數，例如 '120'；留空就不顯示
   PRICE: '每份 180 元｜還盒退 50 元',
+  BAD_WORDS: ['幹','靠北','靠杯','操你','屌','雞掰','機掰','雞巴','林北','你娘','媽的','白痴','白癡','智障','去死','垃圾','屎','fuck','shit'],   // 投稿不雅字（網頁與看板都會擋）
   NOTE: '請截圖並出示給講者核銷',
   MEALS: {A:'A 紅肉', B:'B 白肉', C:'C 蔬食', M:'今日盲盒'},   // 之後有菜名可改成 'B 白肉｜○○○'
   PRIZES: [
@@ -201,6 +305,7 @@ function send(type, value){ // 匿名事件：只有隨機裝置代號、類型�
 var FACE = '<svg viewBox="0 0 60 36" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><rect x="2" y="2" width="56" height="32" rx="9"/><circle cx="20" cy="14" r="1.8" fill="currentColor"/><circle cx="40" cy="14" r="1.8" fill="currentColor"/><path d="M22 22q8 7 16 0"/></svg>';
 
 function show(id, step){
+  $('stepsbar').style.display = step ? '' : 'none';
   var s = document.querySelectorAll('.screen');
   for(var i=0;i<s.length;i++) s[i].classList.remove('on');
   $(id).classList.add('on');
@@ -232,18 +337,28 @@ function bento(fill, dashed){
   return '<svg viewBox="0 0 40 30"><rect x="2" y="3" width="36" height="24" rx="7" fill="' + fill + '"/><rect x="17" y="3" width="6" height="24" fill="#F3EEE2" opacity=".75"/>' +
     '<circle cx="11" cy="13" r="1.6" fill="#fff"/><circle cx="29" cy="13" r="1.6" fill="#fff"/><path d="M10 18q4 4 8 0M22 18q4 4 8 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 }
+function stampMeal(){ return st.meal || (st.order && st.order.meal) || 'B'; }
+function stampCount(){
+  var base = st.prize ? findPrize(st.prize).pts : (st.order ? 1 : 0);   // 開盲盒或訂餐後，先有第一個章
+  return base + (st.returned ? 1 : 0);
+}
+function canReturn(){ return !!(st.prize || st.order) && !st.returned; }
 function renderStamps(justAdded){
-  var p = findPrize(st.prize), pts = p.pts + (st.returned ? 1 : 0), h = '';
-  var col = 'var(' + (MEAL_COLOR[st.meal] || '--mealB') + ')';
+  var pts = stampCount(), h = '';
+  var col = 'var(' + (MEAL_COLOR[stampMeal()] || '--mealB') + ')';
   for(var i=1;i<=10;i++){
     if(i <= pts) h += '<span' + (justAdded && i === pts ? ' class="pop"' : '') + '>' + bento(col) + '</span>';
     else h += '<span>' + bento(i === 10 ? 'var(--ribbon)' : '#C9C2B3', true) + '</span>';
   }
-  $('dots').innerHTML = h;
-  $('r-pts').textContent = pts;
-  $('ret').disabled = !!st.returned;
-  $('ret').textContent = st.returned ? '已還盒' : '模擬還盒';
-  $('r-ok').textContent = st.returned ? '已退 50 元' : '';
+  var sets = [['dots','r-pts','ret','r-ok'],['dots2','r-pts2','ret2','r-ok2']];
+  for(var k=0;k<sets.length;k++){
+    $(sets[k][0]).innerHTML = h;
+    $(sets[k][1]).textContent = pts;
+    $(sets[k][2]).disabled = !canReturn();
+    $(sets[k][2]).textContent = st.returned ? '已還盒' : (canReturn() ? '模擬還盒' : '先訂一餐');
+    $(sets[k][3]).textContent = st.returned ? '已退 50 元' : '';
+  }
+  $('s-hint').textContent = (st.prize || st.order) ? '顏色＝那次吃的餐，集滿 10 個換免費餐' : '還沒有盒子可以還，先去訂一餐吧';
 }
 
 var FACES = {
@@ -293,8 +408,8 @@ big.onclick = function(){
 };
 
 // ③ 模擬還盒
-$('ret').onclick = function(){
-  if(st.returned || !st.prize) return;
+$('ret').onclick = $('ret2').onclick = function(){
+  if(!canReturn()) return;
   st.returned = true; save(st); send('return', '1'); buzz(); renderStamps(true);
 };
 
@@ -316,13 +431,106 @@ for(var j=0;j<opts.length;j++){
 var taps = 0, tapTimer = null;
 $('brand').onclick = function(){
   taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function(){ taps = 0; }, 800);
-  if(taps >= 3){ taps = 0; runs = 0; st = {dev:st.dev}; save(st); opening = false; big.classList.remove('shake'); show('s-meal', 1); }
+  if(taps >= 3){ taps = 0; runs = 0; st = {dev:st.dev}; save(st); location.reload(); }
 };
 
-// 進入畫面
-if(st.prize) renderResult();
-else if(st.meal){ $('chosen').textContent = '你選了：' + CONFIG.MEALS[st.meal]; show('s-open', 2); }
-else show('s-meal', 1);
+// ④ 我要訂餐
+$('price2').textContent = CONFIG.PRICE;
+function renderOrder(){
+  $('o-meal').textContent = CONFIG.MEALS[st.order.meal];
+  $('o-pinlbl').textContent = '取餐密碼・' + st.order.slot + ' 號格';
+  $('o-pin').textContent = st.order.pin;
+  show('s-order-done', 0);
+}
+var meals2 = document.querySelectorAll('#meals2 .meal');
+for(var m2=0;m2<meals2.length;m2++){
+  meals2[m2].onclick = function(){
+    if(st.order) return renderOrder();
+    st.order = {meal:this.getAttribute('data-m'), pin:pin4(), slot:1 + rand(12)};
+    save(st); send('meal', st.order.meal); buzz(); renderOrder();
+  };
+}
+
+// ⑤ 我的餐券
+function renderTicket(){
+  var used = (st.prize ? 1 : 0) + (st.order ? 1 : 0);
+  $('t-left').textContent = 10 - used;
+  show('s-ticket', 0);
+}
+$('invite').onclick = function(){
+  var n = 21, cell = 6, h = '<svg viewBox="0 0 ' + (n*cell) + ' ' + (n*cell) + '">';
+  function finder(x, y){ h += '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+7*cell+'" height="'+7*cell+'" fill="#2B3340"/><rect x="'+(x+1)*cell+'" y="'+(y+1)*cell+'" width="'+5*cell+'" height="'+5*cell+'" fill="#fff"/><rect x="'+(x+2)*cell+'" y="'+(y+2)*cell+'" width="'+3*cell+'" height="'+3*cell+'" fill="#2B3340"/>'; }
+  for(var y=0;y<n;y++) for(var x=0;x<n;x++){
+    var inF = (x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
+    if(!inF && rand(2)) h += '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+cell+'" height="'+cell+'" fill="#2B3340"/>';
+  }
+  finder(0,0); finder(n-7,0); finder(0,n-7);
+  $('qrsvg').innerHTML = h + '</svg>';     // 示意圖案，不是真的 QR Code
+  $('qr').style.display = 'block'; this.textContent = '重新產生邀請碼'; buzz();
+};
+
+// ⑦ 菜單投稿
+function hasBad(t){ t = t.toLowerCase().replace(/\s/g,''); for(var i=0;i<CONFIG.BAD_WORDS.length;i++) if(t.indexOf(CONFIG.BAD_WORDS[i]) >= 0) return true; return false; }
+function renderIdea(){
+  if(st.idea){ $('idea-form').style.display = 'none'; $('idea-done').style.display = 'block'; $('i-show').textContent = st.idea; }
+  show('s-idea', 0);
+}
+$('i-send').onclick = function(){
+  var name = $('i-name').value.trim(), why = $('i-why').value.trim();
+  if(!name){ $('i-err').textContent = '先寫下你想吃的菜名'; return; }
+  if(hasBad(name) || hasBad(why)){ $('i-err').textContent = '換個說法試試看 🙂'; return; }
+  st.idea = name; save(st);
+  send('idea', why ? name + '｜' + why : name); buzz(); renderIdea();
+};
+$('i-name').oninput = $('i-why').oninput = function(){ $('i-err').textContent = ''; };
+
+// 進入畫面：依網址的 page= 決定（LIFF 會把參數放在 liff.state 裡）
+function pageParam(){
+  var all = location.search + location.hash, m;
+  try{ all = decodeURIComponent(all); all = decodeURIComponent(all); }catch(e){}
+  m = all.match(/page=([a-z]+)/) || all.match(/liff\.state=\/?([a-z]+)/);
+  return m ? m[1] : 'box';
+}
+function openBox(){
+  if(st.prize) renderResult();
+  else if(st.meal){ $('chosen').textContent = '你選了：' + CONFIG.MEALS[st.meal]; show('s-open', 2); }
+  else show('s-meal', 1);
+}
+// ⑧ 現場看板：每 5 秒向看板拿一次統計（JSONP，不需要另外設定）
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function renderBoard(s){
+  $('b-people').textContent = s.people; $('b-ret').textContent = s.returned;
+  var keys = ['A','B','C','M'], mx = 1, h = '';
+  for(var i=0;i<4;i++) mx = Math.max(mx, s.meals[keys[i]]);
+  for(i=0;i<4;i++){
+    var k = keys[i], v = s.meals[k];
+    h += '<div class="bar"><span>' + CONFIG.MEALS[k].replace(/^[ABC] /,'') + (v > 0 && v === mx ? '<span class="top1">第一</span>' : '') + '</span>' +
+         '<div class="tk"><div class="fl" style="width:' + (v/mx*100) + '%;background:var(' + MEAL_COLOR[k] + ')"></div></div><span>' + v + '</span></div>';
+  }
+  $('b-bars').innerHTML = h;
+  $('b-ic').textContent = s.ideaCount || 0;
+  $('b-ideas').innerHTML = (s.ideas || []).map(function(x){ var p = String(x).split('｜'); return '<div class="idea-it">' + esc(p[0]) + (p[1] ? '<small>' + esc(p[1]) + '</small>' : '') + '</div>'; }).join('') || '<div class="lbl" style="padding:6px 0">還沒有投稿，來當第一個！</div>';
+  var d = new Date(); $('b-up').textContent = '更新 ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+}
+var boardN = 0;
+function pollBoard(){
+  if(!CONFIG.ENDPOINT){ $('b-up').textContent = '尚未設定看板網址'; return; }
+  var cb = 'bentoBoard' + (++boardN), sc = document.createElement('script'), done = false;
+  window[cb] = function(s){ done = true; try{ renderBoard(s); }catch(e){} };
+  sc.src = CONFIG.ENDPOINT + '?callback=' + cb + '&t=' + Date.now();
+  sc.onerror = function(){ $('b-up').textContent = '連線中斷，自動重試…'; };
+  document.body.appendChild(sc);
+  setTimeout(function(){ if(sc.parentNode) sc.parentNode.removeChild(sc); try{ delete window[cb]; }catch(e){ window[cb] = undefined; } if(!done) $('b-up').textContent = '連線中…'; }, 8000);
+}
+
+var PAGE = pageParam();
+renderStamps();
+if(PAGE === 'order'){ if(st.order) renderOrder(); else show('s-order', 0); }
+else if(PAGE === 'ticket') renderTicket();
+else if(PAGE === 'stamp') show('s-stamp', 0);
+else if(PAGE === 'idea') renderIdea();
+else if(PAGE === 'about' || PAGE === 'board'){ show('s-about', 0); pollBoard(); setInterval(pollBoard, 5000); }
+else openBox();
 </script>
 </body>
 </html>
