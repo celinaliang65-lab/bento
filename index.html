@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v4.0（2026-12-05）首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v4.1（2026-12-05）首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間改成點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -101,7 +101,7 @@ h1{font-size:23px;text-align:center;margin-bottom:8px}
 .opt[data-a=no]{left:85%;top:24px;width:15%;height:40px;font-size:12px;border-color:#C9C2B3;color:#9aa0a8}
 .opt.sel{background:var(--main);color:#fff;border-color:var(--main)}
 .opt:disabled{cursor:default}
-.thanks{text-align:center;font-size:13px;color:var(--okText);font-weight:700;margin-top:8px;min-height:18px}
+.thanks{text-align:center;font-size:18px;line-height:1.6;color:var(--okText);font-weight:700;margin:18px 0 6px;min-height:29px;white-space:pre-line}
 .ptitle{font-size:22px;font-weight:700;text-align:center;margin:4px 0 14px}
 .big-num{font-size:40px;font-weight:800;color:var(--main);text-align:center}
 .big-num small{font-size:16px}
@@ -180,8 +180,22 @@ textarea.f:focus{outline:none;border-color:var(--main)}
 .chip2{border:1.5px solid #C9C2B3;background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
 .chip2.on{border-color:var(--main);background:var(--main);color:#fff}
 .chip2:disabled{opacity:.4;cursor:default}
-#meals2 .meal{padding:12px 12px;opacity:.55}
-#meals2 .meal.on{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.meals4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.meals4 .meal{padding:12px 0;border-radius:10px;text-align:center;font-size:14px;font-weight:700;opacity:.5}
+.meals4 .meal.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.sec{font-weight:700;font-size:15px;margin:22px 0 8px}
+.sec:first-child{margin-top:0}
+.sec small{font-size:12px;color:var(--sub);font-weight:400}
+select.f{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #C9C2B3;border-radius:10px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#6B7280 50%),linear-gradient(135deg,#6B7280 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+select.f:focus{outline:none;border-color:var(--main)}
+#s-order .blk{padding:18px 16px}
+#s-home .stats3{gap:10px;margin-bottom:16px}
+#s-home .stats3 div{padding:14px 4px}
+#s-home .blk{padding:20px 18px;margin-bottom:16px}
+#s-home .two{gap:10px;margin-top:16px}
+#s-home .track4l{margin-bottom:18px}
+#s-home .val{margin-bottom:4px}
 .sum .r{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
 .sum .r.off{color:var(--okText)}
 .sum .tot{font-weight:800;font-size:17px;border-top:1px dashed #C9C2B3;margin-top:6px;padding-top:8px}
@@ -251,34 +265,30 @@ textarea.f:focus{outline:none;border-color:var(--main)}
   <!-- ④ 我要訂餐＋結帳（?page=order，圖文選單第 3 格） -->
   <section class="screen" id="s-order">
     <div class="ptitle">我要訂餐</div>
-    <div class="pill" id="price2"></div>
     <div class="blk" id="o-busy" style="display:none;text-align:center">
       <div class="val">你已經有一筆訂單囉</div>
       <div class="lbl" style="margin-top:4px">取餐、還盒完成後就能再訂</div>
       <button class="btn wide" id="o-home">看我的訂單</button>
     </div>
     <div id="o-form">
-      <div class="blk"><div class="val" style="font-size:15px;margin:0 0 8px">① 選主餐</div>
-        <div class="meals" id="meals2">
-          <button class="meal" data-m="A"><b>A 紅肉</b><span>牛・豬</span></button>
-          <button class="meal" data-m="B"><b>B 白肉</b><span>雞・魚・海鮮</span></button>
-          <button class="meal" data-m="C"><b>C 蔬食</b><span>當季蔬食</span></button>
-          <button class="meal" data-m="M"><b>今日盲盒</b><span>主廚驚喜菜</span></button>
+      <div class="blk sum">
+        <div class="sec">選主餐</div>
+        <div class="meals4" id="meals2">
+          <button class="meal" data-m="A">A 紅肉</button>
+          <button class="meal" data-m="B">B 白肉</button>
+          <button class="meal" data-m="C">C 蔬食</button>
+          <button class="meal" data-m="M">盲盒</button>
         </div>
-      </div>
-      <div class="blk"><div class="val" style="font-size:15px;margin:0">② 忌口・過敏</div>
-        <div class="lbl">選一次就會記住，下次自動帶入；盲盒也會避開</div>
-        <div class="chips" id="o-al"></div>
-        <input class="f" id="o-other" maxlength="20" placeholder="其他，例如：不吃洋蔥" style="margin-top:8px">
-      </div>
-      <div class="blk"><div class="val" style="font-size:15px;margin:0">③ 取餐時間（明天）</div>
-        <div class="chips" id="o-time"></div>
-      </div>
-      <div class="blk sum"><div class="val" style="font-size:15px;margin:0">④ 付款</div>
+        <div class="lbl" id="price2" style="margin-top:8px"></div>
+        <div class="sec">有不吃或過敏的嗎？<small>（可不填，會記住）</small></div>
+        <input class="f" id="o-note" maxlength="30" placeholder="例：花生過敏、不吃香菜">
+        <div class="sec">明天幾點取餐？</div>
+        <select class="f" id="o-time"></select>
+        <div class="sec">付款</div>
         <div class="chips" id="o-mode"></div>
-        <div id="o-sum" style="margin-top:8px"></div>
-        <div id="o-paywrap" style="display:none"><div class="lbl" style="margin-top:8px">付款方式</div><div class="chips" id="o-method"></div></div>
-        <div class="lbl" style="margin-top:8px">路演示範，不會真的扣款</div>
+        <div id="o-sum" style="margin-top:10px"></div>
+        <div id="o-paywrap" style="display:none"><div class="lbl" style="margin-top:10px">付款方式</div><div class="chips" id="o-method"></div></div>
+        <div class="lbl" style="margin-top:10px">路演示範，不會真的扣款</div>
       </div>
       <div class="err" id="o-err" style="text-align:center"></div>
       <button class="btn wide" id="o-send">確認下單</button>
@@ -378,18 +388,18 @@ textarea.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、價格、時段、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v4.0 2026-12-05',
+  VERSION: 'v4.1 2026-12-05',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 後台網址；留空就不記錄
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
   CO2: '',               // 減碳估算克數，例如 '120'；留空就不顯示
-  PRICE: '每份 180 元（含餐盒 50 元，還盒存回盒費餘額）',
+  PRICE: '每份 180 元（含餐盒 50 元，還盒存回）',
   MEAL_PRICE: 180,       // 單點價格
   BOX_FEE: 50,           // 還盒存回的盒費
   TICKETS: 10,           // 示意：一開始有幾餐餐券
   BOX_DISH: '',          // 今日盲盒的菜名，例如 '三杯雞腿'；留空顯示「主廚今日驚喜菜」
-  TIMES: ['11:30','12:00','12:30','17:30','18:00','18:30'],   // 取餐時段（要跟 Apps Script 的 TIMES 一樣）
-  ALLERGY: ['不吃牛','不吃豬','海鮮過敏','花生過敏','蛋奶過敏','不吃香菜','不吃辣'],
+  LUNCH: ['11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30'],   // 午餐取餐時段
+  DINNER: ['17:00','17:30','18:00','18:30','19:00','19:30','20:00'],           // 晚餐取餐時段（為了健康，最晚 8 點）
   PAY_METHODS: ['LINE Pay','信用卡','到店付款'],
   DEMO_REMIND_MIN: 1,    // 路演示範：按「提醒我」後幾分鐘傳 LINE；改成 0 就是正式模式（取餐前 1 小時）
   IDEA_DAYS: 7,          // 幾天可以投稿一次
@@ -435,7 +445,8 @@ if(!st.mcode) st.mcode = 'BT-' + code4() + code4();
 if(st.tickets == null) st.tickets = CONFIG.TICKETS;
 if(st.bal == null) st.bal = 0;
 if(!st.hist) st.hist = [];          // 集點卡：每格＝那次還的盒子吃的是哪一餐
-if(!st.pref) st.pref = {al:[], other:''};
+if(!st.pref) st.pref = {};
+if(st.pref.note == null) st.pref.note = (st.pref.al || []).concat(st.pref.other ? [st.pref.other] : []).join('、');
 if(!st.ideas) st.ideas = [];
 if(st.orders == null) st.orders = 0;
 // 隔天自動回到「還沒訂」；盲盒每天可以再開一次
@@ -631,7 +642,7 @@ function markAnswer(){
   }
   if(st.answer){
     var no = document.querySelector('.opt[data-a=no]'); no.style.left = ''; no.style.top = ''; $('opts').classList.remove('run');
-    $('thanks').textContent = st.answer === 'no' ? '好吧，尊重你的選擇！請看大螢幕' : '謝謝！請看大螢幕的即時數字';
+    $('thanks').textContent = st.answer === 'no' ? '好吧，尊重你的選擇！\n請看大螢幕 👀' : '謝謝！\n請看大螢幕的即時數字 👀';
   } else $('thanks').textContent = '';
 }
 var opts = document.querySelectorAll('.opt');
@@ -667,10 +678,7 @@ function calc(){
 function renderOrderForm(){
   var ms = document.querySelectorAll('#meals2 .meal');
   for(var i=0;i<ms.length;i++) ms[i].classList.toggle('on', ms[i].getAttribute('data-m') === ord.meal);
-  chips('o-al', CONFIG.ALLERGY, function(v){ return st.pref.al.indexOf(v) >= 0; }, function(v){
-    var k = st.pref.al.indexOf(v); if(k >= 0) st.pref.al.splice(k, 1); else st.pref.al.push(v); renderOrderForm(); });
-  chips('o-time', CONFIG.TIMES, function(v){ return v === ord.time; }, function(v){ ord.time = v; $('o-err').textContent = ''; renderOrderForm(); });
-  var modes = ['用餐券（剩 ' + st.tickets + ' 張）', '單點付款'];
+  var modes = ['用餐券（剩 ' + st.tickets + '）', '單點付款'];
   chips('o-mode', modes, function(v){ return (v === modes[0]) === (ord.mode === 'ticket'); }, function(v){ ord.mode = v === modes[0] ? 'ticket' : 'pay'; renderOrderForm(); });
   if(st.tickets <= 0) $('o-mode').querySelector('.chip2').disabled = true;
   var s = calc(), h = '';
@@ -694,7 +702,12 @@ function renderOrderPage(){
   $('o-form').style.display = busy ? 'none' : '';
   if(!busy){
     ord = {meal:orderPre, time:'', mode: st.tickets > 0 ? 'ticket' : 'pay', method:''};
-    $('o-other').value = st.pref.other || '';
+    $('o-note').value = st.pref.note || '';
+    var h = '<option value="">請選擇取餐時間</option><optgroup label="午餐">';
+    for(var i=0;i<CONFIG.LUNCH.length;i++) h += '<option>' + CONFIG.LUNCH[i] + '</option>';
+    h += '</optgroup><optgroup label="晚餐（最晚 8 點，吃得健康）">';
+    for(i=0;i<CONFIG.DINNER.length;i++) h += '<option>' + CONFIG.DINNER[i] + '</option>';
+    $('o-time').innerHTML = h + '</optgroup>';
     renderOrderForm();
   }
   show('s-order', orderPre === 'M' && st.box ? 3 : 0);
@@ -703,15 +716,15 @@ function renderOrderPage(){
 var meals2 = document.querySelectorAll('#meals2 .meal');
 for(var m2=0;m2<meals2.length;m2++) meals2[m2].onclick = function(){ ord.meal = this.getAttribute('data-m'); $('o-err').textContent = ''; renderOrderForm(); };
 $('o-home').onclick = function(){ go('home'); };
+$('o-time').onchange = function(){ ord.time = this.value; $('o-err').textContent = ''; };
 $('o-send').onclick = function(){
   if(!ord.meal){ $('o-err').textContent = '先選一個主餐'; return; }
   if(!ord.time){ $('o-err').textContent = '選一個取餐時間'; return; }
   var s = calc();
   if(ord.mode === 'pay' && s.pay > 0 && !ord.method){ $('o-err').textContent = '選一個付款方式'; return; }
-  var other = $('o-other').value.trim();
-  if(hasBad(other)){ $('o-err').textContent = '忌口欄換個說法試試看 🙂'; return; }
-  st.pref.other = other;
-  var al = st.pref.al.concat(other ? [other] : []).join('、');
+  var al = $('o-note').value.trim();
+  if(hasBad(al)){ $('o-err').textContent = '忌口欄換個說法試試看 🙂'; return; }
+  st.pref.note = al;
   var c = {oid:'O' + Date.now().toString(36).toUpperCase() + code4(), meal:ord.meal, time:ord.time, slot:1 + rand(12), pin:pin4(),
     al:al, day:today(), state:'ordered',
     pay: ord.mode === 'ticket' ? '餐券' : (s.pay > 0 ? ord.method : '盒費餘額'), amt: s.pay,
