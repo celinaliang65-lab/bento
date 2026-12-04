@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -218,6 +218,14 @@ select.f:focus{outline:none;border-color:var(--main)}
 .lgv{flex:none;text-align:right;font-size:13px;font-weight:700;color:var(--main);line-height:1.6}
 .lgv span{display:block}
 .fam span a{font-weight:700}
+.cd{background:#fff;border-radius:12px;padding:10px;text-align:center;margin:0 8px 12px}
+.cdn{font-size:28px;font-weight:800;letter-spacing:2px;color:var(--main);font-variant-numeric:tabular-nums}
+.cdt{font-size:15px;font-weight:700;color:var(--okText)}
+.box.done{background:#fff;border:2px dashed var(--box);animation:none}
+.box.done .rib,.box.done .fc2{display:none}
+.box.done i{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--main);font-size:13px;line-height:1.5}
+.box.no{animation:shake .4s ease-in-out 2}
+.nope{text-align:center;font-size:15px;font-weight:700;color:var(--okText);min-height:22px;margin-top:10px}
 .reminded{font-size:13px;color:var(--okText);font-weight:700;text-align:center;margin-top:10px;line-height:1.6}
 </style>
 </head>
@@ -272,10 +280,13 @@ select.f:focus{outline:none;border-color:var(--main)}
 
   <!-- ② 開盲盒（?page=box，圖文選單第 2 格） -->
   <section class="screen" id="s-open">
-    <h1>挑一個今日盲盒！</h1>
-    <p class="lead">盲盒＝主廚今天的驚喜菜，再送你一份小獎勵</p>
+    <h1 id="o-h1">挑一個今日盲盒！</h1>
+    <p class="lead" id="o-lead">盲盒＝主廚今天的驚喜菜，再送你一份小獎勵</p>
+    <div class="cd" id="o-cd" style="display:none"><div class="lbl">下一輪抽籤倒數</div><div class="cdn" id="o-cdn"></div><div class="cdt" id="o-cdt"></div></div>
     <div class="grid9" id="grid9"></div>
-    <p class="foot">每支手機每天開 1 盒・會避開你設定的過敏食材</p>
+    <div class="nope" id="o-nope"></div>
+    <button class="btn wide" id="o-view" style="display:none">看我今天抽到的 →</button>
+    <p class="foot">每日 20:00 更新盲盒抽籤・每人每日限抽 1 個・驚喜限量供應<br>會避開你設定的過敏食材</p>
   </section>
 
   <!-- ③ 盲盒結果 -->
@@ -425,7 +436,7 @@ select.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、價格、時段、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v5.0 2026-12-05',
+  VERSION: 'v5.1 2026-12-05',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 後台網址；留空就不記錄
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
@@ -484,7 +495,8 @@ if(st.pref.note == null) st.pref.note = (st.pref.al || []).concat(st.pref.other 
 if(!st.ideas) st.ideas = [];
 // 隔天自動回到「還沒訂」；盲盒每天可以再開一次
 if(st.cur && st.cur.state === 'returned' && st.cur.rday !== today()) st.cur = null;
-if(st.box && st.box.day !== today()) st.box = null;
+function boxDay(){ var d = new Date(); if(d.getHours() < 20) d.setDate(d.getDate() - 1); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }   // 盲盒每天 20:00 換一輪
+if(st.box && st.box.day !== boxDay()) st.box = null;
 save();
 
 function send(type, value, extra, done){ // 匿名事件：隨機裝置代號、類型、選項
@@ -677,12 +689,44 @@ for(var b9=0;b9<9;b9++){
   bx.onclick = openBoxClick;
   $('grid9').appendChild(bx); boxes.push(bx);
 }
-function openBox(){ if(st.box) renderResult(); else show('s-open', 1); }
+var cdTimer = null;
+function nextReset(){ var d = new Date(); var n = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 20, 0, 0); if(d >= n) n.setDate(n.getDate() + 1); return n; }
+function tickCd(){
+  var n = nextReset(), ms = n - new Date();
+  if(st.box && st.box.day !== boxDay()){ st.box = null; save(); clearInterval(cdTimer); cdTimer = null; if(curPage === 'box') openBox(); return; }
+  var t = Math.max(0, Math.floor(ms / 1000));
+  $('o-cdn').textContent = pad(Math.floor(t / 3600)) + ':' + pad(Math.floor(t % 3600 / 60)) + ':' + pad(t % 60);
+  $('o-cdt').textContent = (n.getDate() === new Date().getDate() ? '今天' : '明天') + ' 20:00 再來找我！';
+}
+function openBox(){
+  var done = !!st.box;
+  $('o-h1').textContent = done ? '你開過囉～驚喜限量供應' : '挑一個今日盲盒！';
+  $('o-lead').textContent = done ? '每日 20:00 更新盲盒抽籤，每人每日限抽 1 個盲盒' : '盲盒＝主廚今天的驚喜菜，再送你一份小獎勵';
+  $('o-cd').style.display = done ? '' : 'none';
+  $('o-view').style.display = done ? '' : 'none';
+  $('o-nope').textContent = '';
+  for(var i=0;i<boxes.length;i++){
+    boxes[i].classList.remove('pick','dim','done','no');
+    var isMine = done && st.box.idx === i;
+    boxes[i].classList.toggle('done', isMine);
+    boxes[i].querySelector('i').innerHTML = isMine ? '你抽到<br>' + esc(findPrize(st.box.prize).badge) : '盲盒';
+  }
+  if(done && st.box.idx == null){ boxes[4].classList.add('done'); boxes[4].querySelector('i').innerHTML = '你抽到<br>' + esc(findPrize(st.box.prize).badge); }
+  opening = false;
+  if(done){ tickCd(); if(!cdTimer) cdTimer = setInterval(tickCd, 1000); }
+  show('s-open', 1);
+}
+$('o-view').onclick = function(){ renderResult(); };
 function openBoxClick(){
-  if(opening || st.box) return;
+  if(st.box){                           // 今天抽過了：盒子搖頭
+    var b = this; if(b.classList.contains('done')){ renderResult(); return; }
+    b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+    $('o-nope').textContent = '今天抽過囉，' + $('o-cdt').textContent; return;
+  }
+  if(opening) return;
   opening = true;
   var p = draw();                       // 點擊當下決定結果
-  st.box = {day:today(), prize:p.id, code:code4()};
+  st.box = {day:boxDay(), prize:p.id, code:code4(), idx:boxes.indexOf(this)};
   save(); send('prize', p.id);
   for(var i=0;i<boxes.length;i++) boxes[i].classList.add(boxes[i] === this ? 'pick' : 'dim');
   buzz();
