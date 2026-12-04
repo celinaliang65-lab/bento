@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v4.1（2026-12-05）首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間改成點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -210,6 +210,14 @@ select.f:focus{outline:none;border-color:var(--main)}
 .tag.no{background:#EEEBE5;color:#7a7f87}
 .hist .recipe{margin:0 0 10px}
 .done-msg{background:#E3EFE6;color:var(--okText);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;margin-bottom:8px;text-align:center}
+.pk{display:block;width:100%;text-align:left;border:2px solid transparent;font:inherit;color:inherit;cursor:pointer;padding:14px 16px;margin-bottom:10px}
+.pk.on{border-color:var(--main)}
+.lg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.lg:first-child{border-top:0}
+.lg b{display:block;font-size:14px}
+.lgv{flex:none;text-align:right;font-size:13px;font-weight:700;color:var(--main);line-height:1.6}
+.lgv span{display:block}
+.fam span a{font-weight:700}
 .reminded{font-size:13px;color:var(--okText);font-weight:700;text-align:center;margin-top:10px;line-height:1.6}
 </style>
 </head>
@@ -227,12 +235,39 @@ select.f:focus{outline:none;border-color:var(--main)}
       <div><b id="h-pts"></b><span>還盒集點 / 10</span></div>
     </div>
     <div class="blk" id="h-card"></div>
-    <div class="blk"><div class="val" style="font-size:15px;margin:0">一起用的家人</div>
-      <div class="fam"><span>你（付款人）</span><span>女兒</span><span>先生</span></div>
-      <button class="btn wide btn2" id="invite">邀請家人加入</button>
-      <div class="qr" id="qr"><div id="qrsvg"></div><div class="lbl">一次性邀請碼・10 分鐘內有效（示意）</div><div class="lbl">家人用自己的 LINE 掃描就加入，一起用同一組餐券</div></div>
+    <div class="blk" id="h-wallet"></div>
+    <div class="lbl" style="text-align:center;margin-top:6px">我們不問姓名、不問電話</div>
+  </section>
+
+  <!-- 購買餐券（?page=buy） -->
+  <section class="screen" id="s-buy">
+    <div class="ptitle">購買餐券</div>
+    <div class="lbl" style="text-align:center;margin:-6px 0 14px">單點每餐 180 元；買組合每餐 162 元（9 折）；還盒都退 50 元</div>
+    <div id="b-packs"></div>
+    <div class="blk"><div class="sec">付款方式</div><div class="chips" id="b-method"></div></div>
+    <div class="err" id="b-err" style="text-align:center"></div>
+    <button class="btn wide" id="b-pay">模擬付款成功</button>
+    <div class="lbl" style="text-align:center;margin-top:6px">路演示範，不會真的扣款</div>
+  </section>
+
+  <!-- 加入家庭錢包（?page=join&code=邀請碼） -->
+  <section class="screen" id="s-join">
+    <div class="ptitle">加入家庭錢包</div>
+    <div class="blk" style="text-align:center;padding:22px 18px">
+      <div class="val" id="j-title">讀取中…</div>
+      <div class="lbl" id="j-sub" style="margin-top:6px"></div>
+      <button class="btn wide" id="j-go" style="display:none;margin-top:16px">加入</button>
+      <div class="err" id="j-err"></div>
     </div>
-    <div class="lbl" style="text-align:center;margin-top:6px">我們不問姓名、不問電話，只用 LINE 的匿名代號記錄</div>
+    <a class="golink" href="#" id="j-home">回我的餐券 →</a>
+  </section>
+
+  <!-- 使用紀錄（?page=log） -->
+  <section class="screen" id="s-log">
+    <div class="ptitle">使用紀錄</div>
+    <div class="lbl" style="text-align:center;margin:-6px 0 12px">錢包裡每個人都看得到，最近 40 筆</div>
+    <div class="blk" id="l-list"></div>
+    <a class="golink" href="#" id="l-home">回我的餐券 →</a>
   </section>
 
   <!-- ② 開盲盒（?page=box，圖文選單第 2 格） -->
@@ -265,10 +300,12 @@ select.f:focus{outline:none;border-color:var(--main)}
   <!-- ④ 我要訂餐＋結帳（?page=order，圖文選單第 3 格） -->
   <section class="screen" id="s-order">
     <div class="ptitle">我要訂餐</div>
-    <div class="blk" id="o-busy" style="display:none;text-align:center">
-      <div class="val">你已經有一筆訂單囉</div>
-      <div class="lbl" style="margin-top:4px">取餐、還盒完成後就能再訂</div>
-      <button class="btn wide" id="o-home">看我的訂單</button>
+    <div id="o-busy" style="display:none">
+      <div class="blk sum"><div class="sec">我的訂單</div><div id="o-detail"></div></div>
+      <div class="err" id="o-cerr" style="text-align:center"></div>
+      <button class="btn wide btn2" id="o-cancel">取消這筆訂單</button>
+      <div class="lbl" id="o-cnote" style="text-align:center;margin-top:6px"></div>
+      <button class="btn wide" id="o-home">回我的餐券</button>
     </div>
     <div id="o-form">
       <div class="blk sum">
@@ -388,19 +425,17 @@ select.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、價格、時段、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v4.1 2026-12-05',
+  VERSION: 'v5.0 2026-12-05',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 後台網址；留空就不記錄
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
   CO2: '',               // 減碳估算克數，例如 '120'；留空就不顯示
-  PRICE: '每份 180 元（含餐盒 50 元，還盒存回）',
-  MEAL_PRICE: 180,       // 單點價格
+  PRICE: '每份 180 元，還盒退 50 元',
+  MEAL_PRICE: 180,       // 單點價格（組合價格、張數、付款方式在 Apps Script 的 PACKS 設定）
   BOX_FEE: 50,           // 還盒存回的盒費
-  TICKETS: 10,           // 示意：一開始有幾餐餐券
   BOX_DISH: '',          // 今日盲盒的菜名，例如 '三杯雞腿'；留空顯示「主廚今日驚喜菜」
   LUNCH: ['11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30'],   // 午餐取餐時段
   DINNER: ['17:00','17:30','18:00','18:30','19:00','19:30','20:00'],           // 晚餐取餐時段（為了健康，最晚 8 點）
-  PAY_METHODS: ['LINE Pay','信用卡','到店付款'],
   DEMO_REMIND_MIN: 1,    // 路演示範：按「提醒我」後幾分鐘傳 LINE；改成 0 就是正式模式（取餐前 1 小時）
   IDEA_DAYS: 7,          // 幾天可以投稿一次
   BAD_WORDS: ['幹','靠北','靠杯','操你','屌','雞掰','機掰','雞巴','林北','你娘','媽的','白痴','白癡','智障','去死','垃圾','屎','fuck','shit'],
@@ -442,13 +477,11 @@ function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&
 var st = load();
 if(!st.dev){ var old = {}; try{ old = JSON.parse(localStorage.getItem(OLD_KEY) || '{}'); }catch(e){} st.dev = old.dev || ('d' + Date.now().toString(36) + code4()); }
 if(!st.mcode) st.mcode = 'BT-' + code4() + code4();
-if(st.tickets == null) st.tickets = CONFIG.TICKETS;
-if(st.bal == null) st.bal = 0;
+delete st.tickets; delete st.bal; delete st.orders;
 if(!st.hist) st.hist = [];          // 集點卡：每格＝那次還的盒子吃的是哪一餐
 if(!st.pref) st.pref = {};
 if(st.pref.note == null) st.pref.note = (st.pref.al || []).concat(st.pref.other ? [st.pref.other] : []).join('、');
 if(!st.ideas) st.ideas = [];
-if(st.orders == null) st.orders = 0;
 // 隔天自動回到「還沒訂」；盲盒每天可以再開一次
 if(st.cur && st.cur.state === 'returned' && st.cur.rday !== today()) st.cur = null;
 if(st.box && st.box.day !== today()) st.box = null;
@@ -508,13 +541,38 @@ function renderStamps(justAdded){
   $('s-hint').textContent = shown === 10 ? '集滿了！下次到店出示這頁，換 1 份免費餐（示意）' : '顏色＝那次吃的餐，集滿 10 個換 1 份免費餐';
 }
 
+// ================= 餐券錢包：資料都在後台，手機只負責顯示 =================
+var ME = null;            // {uid, name}：LINE 匿名代號＋LINE 名稱（從 LINE 打開才有）
+var W = null;             // 錢包（後台讀到才有；上次的張數存在 st.w，讀取中先顯示）
+var walletState = 'loading', curPage = 'home', jsonpN = 0;
+function api(action, params, cb){       // 呼叫後台（JSONP），15 秒沒回應就當作失敗
+  if(!CONFIG.ENDPOINT) return cb({ok:false, msg:'後台網址沒有設定'});
+  if(!ME) return cb({ok:false, msg:'請從 LINE 打開，才能使用餐券錢包'});
+  var name = '__api' + (++jsonpN) + Date.now().toString(36), sc = document.createElement('script'), done = false;
+  var q = 'callback=' + name + '&api=' + action + '&uid=' + encodeURIComponent(ME.uid) + '&name=' + encodeURIComponent(ME.name) + '&dev=' + encodeURIComponent(st.dev);
+  for(var k in params) q += '&' + k + '=' + encodeURIComponent(params[k]);
+  var finish = function(r){ if(done) return; done = true; try{ delete window[name]; }catch(e){ window[name] = null; } if(sc.parentNode) sc.parentNode.removeChild(sc);
+    if(r && r.ok && r.wid){ W = r; st.w = {tickets:r.tickets, bal:r.bal}; save(); } cb(r || {ok:false, msg:'連線不穩，再試一次'}); };
+  window[name] = finish;
+  sc.onerror = function(){ finish(null); };
+  setTimeout(function(){ finish(null); }, 15000);
+  sc.src = CONFIG.ENDPOINT + '?' + q + '&_=' + Date.now();
+  document.body.appendChild(sc);
+}
+function loadWallet(){
+  api('wallet', {}, function(r){ walletState = r.ok ? 'ok' : 'err'; if(!r.ok) W = W || null; route(curPage, true); });
+}
+function busyBtn(b, on, txt){ if(!b) return; if(on){ b.__t = b.textContent; b.disabled = true; b.textContent = txt || '處理中…'; } else { b.disabled = false; b.textContent = b.__t || b.textContent; } }
+
 // ================= ① 首頁：我的餐券 =================
 var STAGES = ['還沒訂', '已訂餐', '已取餐', '已還盒'];
 function stageIdx(){ if(!st.cur) return 0; return {ordered:1, picked:2, returned:3}[st.cur.state] || 0; }
 function pickupTs(c){ var p = c.day.split('-'), t = c.time.split(':'); return new Date(+p[0], +p[1]-1, +p[2] + 1, +t[0], +t[1]).getTime(); }
+function tk(){ return W ? W.tickets : (st.w ? st.w.tickets : '–'); }
+function bl(){ return W ? W.bal : (st.w ? st.w.bal : '–'); }
 function renderHome(){
-  $('h-tk').textContent = st.tickets;
-  $('h-bal').textContent = st.bal;
+  $('h-tk').textContent = tk();
+  $('h-bal').textContent = bl();
   $('h-pts').textContent = st.hist.length % 10 === 0 && st.hist.length ? 10 : st.hist.length % 10;
   var k = stageIdx(), c = st.cur, h = '<div class="track4">';
   for(var i=0;i<4;i++) h += '<i class="' + (i <= k ? 'on' : '') + '"></i>';
@@ -525,18 +583,18 @@ function renderHome(){
     h += '<div class="val">明天的餐還沒訂喔</div><div class="lbl">開盲盒讓主廚幫你決定，或自己選主餐</div>' +
       '<div class="two"><button class="btn" id="h-box">開今日盲盒</button><button class="btn btn2" id="h-order">自己選主餐</button></div>';
   } else if(k === 1){
-    h += '<div class="val">' + CONFIG.MEALS[c.meal] + '・明天 ' + c.time + ' 取餐</div>' +
-      '<div class="lbl">' + (c.al ? '忌口：' + esc(c.al) + '・' : '') + '付款：' + esc(c.pay) + '</div>' +
-      '<div class="blk pin" style="margin:10px 0 0"><div class="lbl">取餐密碼・' + c.slot + ' 號格</div><div class="num">' + c.pin + '</div><div class="lbl">到店輸入密碼開格・家人代取把密碼轉給他就好</div></div>';
+    h += '<div class="val">' + CONFIG.MEALS[c.meal] + '・' + c.pickLabel + ' ' + c.time + ' 取餐</div>' +
+      '<div class="lbl">' + (c.al ? '忌口：' + esc(c.al) + '・' : '') + '付款：' + esc(c.pay) + (c.amt ? ' ' + c.amt + ' 元' : '') + '</div>' +
+      '<div class="blk pin" style="margin:10px 0 0;padding:12px"><div class="lbl">取餐密碼・' + c.slot + ' 號格</div><div class="num">' + c.pin + '</div><div class="lbl">到店輸入密碼開格・家人代取把密碼轉給他就好</div></div>';
     if(c.remindAt) h += '<div class="reminded">已設定提醒 ✓<br>' + (CONFIG.DEMO_REMIND_MIN > 0 ? '路演示範：約 1～2 分鐘後 LINE 會收到提醒' : '會在 ' + hhmm(c.remindAt) + ' 傳 LINE 提醒你') + '</div>';
     h += '<div class="two"><button class="btn btn2" id="h-remind"' + (c.remindAt ? ' style="display:none"' : '') + '>前 1 小時提醒我</button><button class="btn" id="h-pick"' + (c.remindAt ? ' style="grid-column:1/3"' : '') + '>模擬開格取餐</button></div>' +
       '<div class="err" id="h-err" style="text-align:center"></div>';
   } else if(k === 2){
-    h += '<div class="val">取餐完成，用餐愉快！</div><div class="lbl">吃完把盒子拿到回收機，存回 ' + CONFIG.BOX_FEE + ' 元盒費＋集 1 點</div>' +
+    h += '<div class="val">取餐完成，用餐愉快！</div><div class="lbl">吃完把盒子拿到回收機，盒費 ' + CONFIG.BOX_FEE + ' 元退回錢包＋集 1 點</div>' +
       '<div class="barcode">' + barcode(st.mcode) + '<div>' + st.mcode + '</div></div>' +
-      '<button class="btn wide" id="h-scan">模擬回收機掃描</button>';
+      '<button class="btn wide" id="h-scan">模擬回收機掃描</button><div class="err" id="h-err" style="text-align:center"></div>';
   } else {
-    h += '<div class="val">還盒完成 ✓</div><div class="lbl">集點 +' + (c.add || 1) + '，盒費 ' + CONFIG.BOX_FEE + ' 元已存入餘額，下次結帳自動折抵</div>' +
+    h += '<div class="val">還盒完成 ✓</div><div class="lbl">集點 +' + (c.add || 1) + '，盒費 ' + CONFIG.BOX_FEE + ' 元已退回錢包，下次結帳自動折抵</div>' +
       '<div class="lbl" style="margin-top:4px">明天打開會自動回到「還沒訂」</div>' +
       '<button class="btn wide btn2" id="h-again">再訂一餐（示範用）</button>';
   }
@@ -545,47 +603,70 @@ function renderHome(){
   if($('h-order')) $('h-order').onclick = function(){ go('order'); };
   if($('h-pick')) $('h-pick').onclick = doPick;
   if($('h-remind')) $('h-remind').onclick = doRemind;
-  if($('h-scan')) $('h-scan').onclick = function(){ doReturn(); renderHome(); };
+  if($('h-scan')) $('h-scan').onclick = function(){ doReturn(this, function(){ renderHome(); }); };
   if($('h-again')) $('h-again').onclick = function(){ st.cur = null; save(); renderHome(); };
+  renderWalletBox();
   show('s-home', 0);
+}
+function renderWalletBox(){
+  var h = '';
+  if(!ME) h = '<div class="lbl" style="text-align:center">' + (window.__liffDone ? '請從 LINE 打開，才能使用餐券錢包' : '讀取錢包中…') + '</div>';
+  else if(!W) h = '<div class="lbl" style="text-align:center">' + (walletState === 'err' ? '錢包讀取失敗，關掉頁面再打開試試' : '讀取錢包中…') + '</div>';
+  else {
+    h += '<div class="row"><div class="val" style="font-size:15px;margin:0">我的錢包（' + W.members.length + ' / ' + W.max + ' 人）</div><a class="lbl" href="#" id="h-log" style="color:var(--main);font-weight:700;text-decoration:none">使用紀錄 →</a></div><div class="fam">';
+    for(var i=0;i<W.members.length;i++){ var m = W.members[i];
+      h += '<span>' + esc(m.name) + (m.role === '主人' ? '（主人）' : '') + (m.me ? '・我' : '') +
+        (W.role === '主人' && m.role !== '主人' ? ' <a href="#" class="h-rm" data-k="' + m.key + '" data-n="' + esc(m.name) + '" style="color:#B45A4A;text-decoration:none">✕</a>' : '') + '</span>'; }
+    h += '</div>';
+    h += '<div class="two"><button class="btn" id="h-buy">購買餐券</button>' +
+      (W.role === '主人' ? '<button class="btn btn2" id="h-invite"' + (W.members.length >= W.max ? ' disabled' : '') + '>' + (W.members.length >= W.max ? '已滿 4 人' : '邀請家人朋友') + '</button>' : '<div class="lbl" style="align-self:center;text-align:center">由主人管理成員</div>') + '</div>';
+    h += '<div class="err" id="h-werr" style="text-align:center"></div>';
+  }
+  $('h-wallet').innerHTML = h;
+  if($('h-log')) $('h-log').onclick = function(e){ e.preventDefault(); go('log'); };
+  if($('h-buy')) $('h-buy').onclick = function(){ go('buy'); };
+  if($('h-invite')) $('h-invite').onclick = doInvite;
+  var rms = document.querySelectorAll('.h-rm');
+  for(var r=0;r<rms.length;r++) rms[r].onclick = function(e){ e.preventDefault(); var a = this;
+    if(a.getAttribute('data-sure') !== '1'){ a.setAttribute('data-sure','1'); a.textContent = ' 確定移除？'; return; }
+    api('remove', {key:a.getAttribute('data-k')}, function(r){ if(!r.ok) $('h-werr').textContent = r.msg; renderWalletBox(); }); };
+}
+function doInvite(){
+  var url = 'https://liff.line.me/' + CONFIG.LIFF_ID + '?page=join&code=' + W.code;
+  var msg = shareCard('邀請你加入我的家庭錢包', ME.name + ' 邀請你一起用餐券', '加入後大家共用餐券，錢包最多 ' + W.max + ' 人', '加入錢包', url);
+  try{ liff.shareTargetPicker([msg]).then(function(r){ if(r) $('h-werr').textContent = '邀請已送出，對方點卡片就能加入'; }).catch(function(){ $('h-werr').textContent = '這支手機不能用分享，請把這個連結傳給對方：' + url; }); }
+  catch(e){ $('h-werr').textContent = '請把這個連結傳給對方：' + url; }
 }
 function doPick(){
   if(!st.cur || st.cur.state !== 'ordered') return;
-  st.cur.state = 'picked'; save(); send('pickup', st.cur.oid); buzz(); renderHome();
+  var b = this; busyBtn(b, true);
+  api('pickup', {oid:st.cur.oid}, function(r){
+    if(!r.ok){ busyBtn(b, false); $('h-err').textContent = r.msg; return; }
+    st.cur.state = 'picked'; save(); buzz(); renderHome();
+  });
 }
-function doReturn(){
-  if(!st.cur || st.cur.state !== 'picked') return false;
-  var add = st.cur.bonus ? 2 : 1;
-  for(var i=0;i<add;i++) st.hist.push(st.cur.meal);
-  st.bal += CONFIG.BOX_FEE;
-  st.cur.state = 'returned'; st.cur.rday = today(); st.cur.add = add;
-  save(); send('return', st.cur.oid); buzz(); renderStamps(add);
-  return true;
+function doReturn(b, after){
+  if(!st.cur || st.cur.state !== 'picked') return;
+  busyBtn(b, true);
+  api('return', {oid:st.cur.oid}, function(r){
+    if(!r.ok){ busyBtn(b, false); var e = $('h-err') || $('s-ok'); if(e) e.textContent = r.msg; return; }
+    var add = st.cur.bonus ? 2 : 1;
+    for(var i=0;i<add;i++) st.hist.push(st.cur.meal);
+    st.cur.state = 'returned'; st.cur.rday = today(); st.cur.add = add;
+    save(); buzz(); renderStamps(add); after();
+  });
 }
 function doRemind(){
   var btn = this, c = st.cur;
   $('h-err').textContent = '';
-  if(!window.__liffOk || !window.liff){ $('h-err').textContent = '請從 LINE 裡打開，才能收到提醒'; return; }
-  btn.disabled = true; btn.textContent = '設定中…';
-  liff.getProfile().then(function(p){
-    var at = CONFIG.DEMO_REMIND_MIN > 0 ? Date.now() + CONFIG.DEMO_REMIND_MIN * 60000 : pickupTs(c) - 3600000;
-    send('remind', c.oid, {u:p.userId, at:at, meal:c.meal, time:c.time, slot:c.slot, pin:c.pin}, function(ok){
-      if(ok === false){ btn.disabled = false; btn.textContent = '前 1 小時提醒我'; $('h-err').textContent = '網路不穩，再按一次'; return; }
-      c.remindAt = at; save(); buzz(); renderHome();
-    });
-  }).catch(function(){ btn.disabled = false; btn.textContent = '前 1 小時提醒我'; $('h-err').textContent = '讀不到 LINE 帳號，關掉頁面再打開試試'; });
+  if(!ME){ $('h-err').textContent = '請從 LINE 裡打開，才能收到提醒'; return; }
+  busyBtn(btn, true, '設定中…');
+  var at = CONFIG.DEMO_REMIND_MIN > 0 ? Date.now() + CONFIG.DEMO_REMIND_MIN * 60000 : pickupTs(c) - 3600000;
+  send('remind', c.oid, {u:ME.uid, at:at, meal:c.meal, time:c.time, slot:c.slot, pin:c.pin}, function(ok){
+    if(ok === false){ busyBtn(btn, false); $('h-err').textContent = '網路不穩，再按一次'; return; }
+    c.remindAt = at; save(); buzz(); renderHome();
+  });
 }
-$('invite').onclick = function(){
-  var n = 21, cell = 6, h = '<svg viewBox="0 0 ' + (n*cell) + ' ' + (n*cell) + '">';
-  function finder(x, y){ h += '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+7*cell+'" height="'+7*cell+'" fill="#2B3340"/><rect x="'+(x+1)*cell+'" y="'+(y+1)*cell+'" width="'+5*cell+'" height="'+5*cell+'" fill="#fff"/><rect x="'+(x+2)*cell+'" y="'+(y+2)*cell+'" width="'+3*cell+'" height="'+3*cell+'" fill="#2B3340"/>'; }
-  for(var y=0;y<n;y++) for(var x=0;x<n;x++){
-    var inF = (x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
-    if(!inF && rand(2)) h += '<rect x="'+x*cell+'" y="'+y*cell+'" width="'+cell+'" height="'+cell+'" fill="#2B3340"/>';
-  }
-  finder(0,0); finder(n-7,0); finder(0,n-7);
-  $('qrsvg').innerHTML = h + '</svg>';     // 示意圖案，不是真的 QR Code
-  $('qr').style.display = 'block'; this.textContent = '重新產生邀請碼'; buzz();
-};
 
 // ================= ② 開盲盒 ＋ ③ 結果 =================
 var opening = false, boxes = [];
@@ -668,72 +749,130 @@ function chips(el, list, isOn, onTap){
   var bs = $(el).querySelectorAll('.chip2');
   for(i=0;i<bs.length;i++) bs[i].onclick = function(){ onTap(this.getAttribute('data-v')); };
 }
-function firstOff(){ return st.orders === 0 && st.box && st.box.prize === 'P85' && !st.box.used; }
+function firstOff(){ return st.box && st.box.prize === 'P85' && !st.box.used; }   // 後台會再確認是不是這個錢包的第一筆
 function calc(){
   if(ord.mode === 'ticket') return {pay:0, off:0, use:0};
   var off = firstOff() ? Math.round(CONFIG.MEAL_PRICE * 0.15) : 0;
-  var after = CONFIG.MEAL_PRICE - off, use = Math.min(st.bal, after);
+  var after = CONFIG.MEAL_PRICE - off, use = Math.min(W ? W.bal : 0, after);
   return {pay:after - use, off:off, use:use};
 }
 function renderOrderForm(){
   var ms = document.querySelectorAll('#meals2 .meal');
   for(var i=0;i<ms.length;i++) ms[i].classList.toggle('on', ms[i].getAttribute('data-m') === ord.meal);
-  var modes = ['用餐券（剩 ' + st.tickets + '）', '單點付款'];
+  if(!W){ $('o-mode').innerHTML = ''; $('o-sum').innerHTML = '<div class="lbl">' + (ME ? '讀取錢包中…' : '請從 LINE 打開，才能下單') + '</div>'; $('o-paywrap').style.display = 'none'; return; }
+  if(W.tickets <= 0 && ord.mode === 'ticket') ord.mode = 'pay';
+  var modes = ['用餐券（剩 ' + W.tickets + '）', '單點付款'];
   chips('o-mode', modes, function(v){ return (v === modes[0]) === (ord.mode === 'ticket'); }, function(v){ ord.mode = v === modes[0] ? 'ticket' : 'pay'; renderOrderForm(); });
-  if(st.tickets <= 0) $('o-mode').querySelector('.chip2').disabled = true;
+  if(W.tickets <= 0) $('o-mode').querySelector('.chip2').disabled = true;
   var s = calc(), h = '';
   if(ord.mode === 'ticket'){
-    h += '<div class="r"><span>使用餐券</span><span>-1 張（剩 ' + (st.tickets - 1) + ' 張）</span></div>';
+    h += '<div class="r"><span>使用餐券</span><span>-1 張（剩 ' + (W.tickets - 1) + ' 張）</span></div>';
     h += '<div class="r tot"><span>今天要付</span><span>0 元</span></div>';
     if(firstOff()) h += '<div class="lbl" style="margin-top:4px">你的首單 85 折，選「單點付款」才會用到</div>';
   } else {
-    h += '<div class="r"><span>餐點（含餐盒 ' + CONFIG.BOX_FEE + ' 元）</span><span>' + CONFIG.MEAL_PRICE + ' 元</span></div>';
+    h += '<div class="r"><span>餐點（含盒費 ' + CONFIG.BOX_FEE + ' 元）</span><span>' + CONFIG.MEAL_PRICE + ' 元</span></div>';
     if(s.off) h += '<div class="r off"><span>盲盒獎勵：首單 85 折</span><span>-' + s.off + ' 元</span></div>';
-    if(s.use) h += '<div class="r off"><span>盒費餘額折抵（餘額 ' + st.bal + ' 元）</span><span>-' + s.use + ' 元</span></div>';
+    if(s.use) h += '<div class="r off"><span>盒費餘額折抵（餘額 ' + W.bal + ' 元）</span><span>-' + s.use + ' 元</span></div>';
     h += '<div class="r tot"><span>今天要付</span><span>' + s.pay + ' 元</span></div>';
+    if(W.tickets <= 0) h += '<a class="golink" href="#" id="o-buy" style="margin-top:8px">買餐券組合更划算 →</a>';
   }
   $('o-sum').innerHTML = h;
+  if($('o-buy')) $('o-buy').onclick = function(e){ e.preventDefault(); go('buy'); };
   $('o-paywrap').style.display = ord.mode === 'pay' && s.pay > 0 ? '' : 'none';
-  chips('o-method', CONFIG.PAY_METHODS, function(v){ return v === ord.method; }, function(v){ ord.method = v; $('o-err').textContent = ''; renderOrderForm(); });
+  chips('o-method', W.methods || [], function(v){ return v === ord.method; }, function(v){ ord.method = v; $('o-err').textContent = ''; renderOrderForm(); });
+}
+var CANCEL_H = 3;
+function renderOrderDetail(){
+  var c = st.cur, rows = [['主餐', CONFIG.MEALS[c.meal]], ['取餐', c.pickLabel + ' ' + c.time + '・' + c.slot + ' 號格'], ['取餐密碼', c.pin],
+    ['忌口・過敏', c.al || '無'], ['付款', c.pay + (c.amt ? ' ' + c.amt + ' 元' : '')], ['下單時間', fmtDate(c.at || Date.now(), true)], ['訂單編號', c.oid],
+    ['狀態', {ordered:'已訂餐，等取餐', picked:'已取餐，等還盒', returned:'已還盒'}[c.state]]];
+  var h = '';
+  for(var i=0;i<rows.length;i++) h += '<div class="r"><span class="lbl" style="font-size:14px">' + rows[i][0] + '</span><span style="font-weight:700;text-align:right">' + esc(rows[i][1]) + '</span></div>';
+  $('o-detail').innerHTML = h;
+  var dl = pickupTs(c) - CANCEL_H * 3600000, can = c.state === 'ordered' && Date.now() < dl;
+  $('o-cancel').style.display = can ? '' : 'none';
+  $('o-cnote').textContent = c.state !== 'ordered' ? '' : can ? '取餐前 ' + CANCEL_H + ' 小時（' + fmtDate(dl, true).slice(5) + '）前可以取消；餐券退回 1 張，單點退回盒費餘額' : '已超過取消時間（取餐前 ' + CANCEL_H + ' 小時）';
+  $('o-cerr').textContent = '';
 }
 function renderOrderPage(){
   var busy = !!st.cur && st.cur.state !== 'returned';
   $('o-busy').style.display = busy ? '' : 'none';
   $('o-form').style.display = busy ? 'none' : '';
-  if(!busy){
-    ord = {meal:orderPre, time:'', mode: st.tickets > 0 ? 'ticket' : 'pay', method:''};
-    $('o-note').value = st.pref.note || '';
-    var h = '<option value="">請選擇取餐時間</option><optgroup label="午餐">';
-    for(var i=0;i<CONFIG.LUNCH.length;i++) h += '<option>' + CONFIG.LUNCH[i] + '</option>';
-    h += '</optgroup><optgroup label="晚餐（最晚 8 點，吃得健康）">';
-    for(i=0;i<CONFIG.DINNER.length;i++) h += '<option>' + CONFIG.DINNER[i] + '</option>';
-    $('o-time').innerHTML = h + '</optgroup>';
+  if(busy) renderOrderDetail();
+  else {
+    if(!ord.keep){
+      ord = {meal:orderPre, time:'', mode: W && W.tickets > 0 ? 'ticket' : 'pay', method:''};
+      $('o-note').value = st.pref.note || '';
+      var h = '<option value="">請選擇取餐時間</option><optgroup label="午餐">';
+      for(var i=0;i<CONFIG.LUNCH.length;i++) h += '<option>' + CONFIG.LUNCH[i] + '</option>';
+      h += '</optgroup><optgroup label="晚餐（最晚 8 點，吃得健康）">';
+      for(i=0;i<CONFIG.DINNER.length;i++) h += '<option>' + CONFIG.DINNER[i] + '</option>';
+      $('o-time').innerHTML = h + '</optgroup>';
+    }
+    ord.keep = false;
     renderOrderForm();
   }
   show('s-order', orderPre === 'M' && st.box ? 3 : 0);
   orderPre = '';
 }
 var meals2 = document.querySelectorAll('#meals2 .meal');
-for(var m2=0;m2<meals2.length;m2++) meals2[m2].onclick = function(){ ord.meal = this.getAttribute('data-m'); $('o-err').textContent = ''; renderOrderForm(); };
+for(var m2=0;m2<meals2.length;m2++) meals2[m2].onclick = function(){
+  var m = this.getAttribute('data-m');
+  if(m === 'M' && !st.box){ go('box'); return; }      // 盲盒：今天還沒開過，先去九宮格開盒
+  ord.meal = m; $('o-err').textContent = ''; renderOrderForm(); };
 $('o-home').onclick = function(){ go('home'); };
 $('o-time').onchange = function(){ ord.time = this.value; $('o-err').textContent = ''; };
+$('o-cancel').onclick = function(){
+  var b = this;
+  if(b.getAttribute('data-sure') !== '1'){ b.setAttribute('data-sure','1'); b.textContent = '確定要取消嗎？再按一次'; return; }
+  b.removeAttribute('data-sure'); busyBtn(b, true, '取消中…');
+  api('cancel', {oid:st.cur.oid}, function(r){
+    busyBtn(b, false); b.textContent = '取消這筆訂單';
+    if(!r.ok){ $('o-cerr').textContent = r.msg; return; }
+    st.cur = null; save(); buzz(); go('home');
+  });
+};
+function confirmCard(c){       // 下單成功：由客人把確認卡送進聊天室（不用官方帳號的則數）
+  return {type:'flex', altText:'訂單成立：' + CONFIG.MEALS[c.meal] + ' ' + c.pickLabel + ' ' + c.time, contents:{type:'bubble', size:'kilo',
+    header:{type:'box', layout:'vertical', backgroundColor:'#8499AE', paddingAll:'16px', contents:[
+      {type:'text', text:'盒你一起 Bento Together', color:'#FFFFFF', weight:'bold', size:'sm'},
+      {type:'text', text:'訂單成立 ✓', color:'#E3E9F0', size:'xs'}]},
+    body:{type:'box', layout:'vertical', spacing:'sm', contents:[
+      {type:'text', text:CONFIG.MEALS[c.meal], weight:'bold', size:'lg', color:'#2B3340'},
+      {type:'text', text:c.pickLabel + ' ' + c.time + ' 取餐・' + c.slot + ' 號格', size:'sm', color:'#6B7280'},
+      {type:'text', text:'取餐密碼 ' + c.pin, size:'md', weight:'bold', color:'#2B3340'},
+      {type:'text', text:'付款：' + c.pay + (c.amt ? ' ' + c.amt + ' 元' : ''), size:'xs', color:'#6B7280'},
+      {type:'text', text:'訂單編號 ' + c.oid, size:'xxs', color:'#9aa0a8'}]},
+    footer:{type:'box', layout:'vertical', contents:[
+      {type:'button', style:'primary', color:'#6D8299', action:{type:'uri', label:'查看訂單明細', uri:'https://liff.line.me/' + CONFIG.LIFF_ID + '?page=order'}}]}}};
+}
+function sendConfirm(c){
+  try{
+    if(window.liff && liff.isInClient && liff.isInClient() && liff.sendMessages) liff.sendMessages([confirmCard(c)]).catch(function(){});
+  }catch(e){}
+}
 $('o-send').onclick = function(){
+  if(!W){ $('o-err').textContent = ME ? '錢包讀取中，稍等一下' : '請從 LINE 打開，才能下單'; return; }
   if(!ord.meal){ $('o-err').textContent = '先選一個主餐'; return; }
   if(!ord.time){ $('o-err').textContent = '選一個取餐時間'; return; }
   var s = calc();
   if(ord.mode === 'pay' && s.pay > 0 && !ord.method){ $('o-err').textContent = '選一個付款方式'; return; }
   var al = $('o-note').value.trim();
   if(hasBad(al)){ $('o-err').textContent = '忌口欄換個說法試試看 🙂'; return; }
-  st.pref.note = al;
+  st.pref.note = al; save();
   var c = {oid:'O' + Date.now().toString(36).toUpperCase() + code4(), meal:ord.meal, time:ord.time, slot:1 + rand(12), pin:pin4(),
-    al:al, day:today(), state:'ordered',
-    pay: ord.mode === 'ticket' ? '餐券' : (s.pay > 0 ? ord.method : '盒費餘額'), amt: s.pay,
+    al:al, day:today(), state:'ordered', at:Date.now(), pickLabel:'明天',
     bonus: !!(st.box && st.box.prize === 'STAMP' && !st.box.stampUsed)};
-  if(c.bonus) st.box.stampUsed = true;
-  if(ord.mode === 'ticket') st.tickets--; else { st.bal -= s.use; if(s.off) st.box.used = true; }
-  st.orders++; st.cur = c; save();
-  send('order', c.meal, {oid:c.oid, time:c.time, slot:c.slot, al:al, pay:c.pay, amt:c.amt});
-  buzz(); go('home');
+  var b = this; busyBtn(b, true, '下單中…');
+  api('order', {oid:c.oid, meal:c.meal, time:c.time, slot:c.slot, pin:c.pin, al:al, mode:ord.mode, method:ord.method, off:s.off ? '1' : '', day:c.day}, function(r){
+    busyBtn(b, false);
+    if(!r.ok){ $('o-err').textContent = r.msg; if(W) renderOrderForm(); return; }
+    var o = r.order; c.pay = o.payText; c.amt = o.pay;
+    var pd = o.pickDay.split('-'); c.pickLabel = (+pd[1]) + '/' + (+pd[2]);
+    if(c.bonus) st.box.stampUsed = true;
+    if(o.off && st.box) st.box.used = true;
+    st.cur = c; save(); sendConfirm(c); buzz(); go('home');
+  });
 };
 
 // ================= ⑤ 還盒集點 =================
@@ -743,11 +882,11 @@ function renderStampPage(){
   var c = st.cur, b = $('s-scan');
   b.disabled = !(c && c.state === 'picked');
   b.textContent = !c ? '目前沒有要還的盒子' : c.state === 'ordered' ? '先取餐，吃完才能還盒' : c.state === 'picked' ? '模擬回收機掃描' : '今天已還盒 ✓';
-  $('s-ok').textContent = c && c.state === 'returned' ? '集點 +' + (c.add || 1) + '・盒費 ' + CONFIG.BOX_FEE + ' 元已存入（餘額 ' + st.bal + ' 元）' : '';
+  $('s-ok').textContent = c && c.state === 'returned' ? '集點 +' + (c.add || 1) + '・盒費 ' + CONFIG.BOX_FEE + ' 元已退回錢包（餘額 ' + bl() + ' 元）' : '';
   renderStamps();
   show('s-stamp', 0);
 }
-$('s-scan').onclick = function(){ if(doReturn()){ var keep = $('dots2').innerHTML; renderStampPage(); $('dots2').innerHTML = keep; } };
+$('s-scan').onclick = function(){ doReturn(this, function(){ var keep = $('dots2').innerHTML; renderStampPage(); $('dots2').innerHTML = keep; }); };
 
 // ================= ⑥ 菜單投稿 =================
 function hasBad(t){ t = String(t).toLowerCase().replace(/\s/g,''); for(var i=0;i<CONFIG.BAD_WORDS.length;i++) if(t.indexOf(CONFIG.BAD_WORDS[i]) >= 0) return true; return false; }
@@ -893,13 +1032,15 @@ function liffReady(){
   if(!window.liff || !CONFIG.LIFF_ID) return;
   try{
     liff.init({liffId: CONFIG.LIFF_ID}).then(function(){
-      window.__liffOk = liff.isLoggedIn();
       if(liff.isApiAvailable && liff.isApiAvailable('shareTargetPicker')){
         $('share-box').style.display = 'block'; $('share-book').style.display = 'block';
       }
-    }).catch(function(){});
-  }catch(e){}
+      if(!liff.isLoggedIn()){ window.__liffDone = true; route(curPage, true); return; }
+      return liff.getProfile().then(function(p){ ME = {uid:p.userId, name:p.displayName || ''}; window.__liffDone = true; loadWallet(); });
+    }).catch(function(){ window.__liffDone = true; route(curPage, true); });
+  }catch(e){ window.__liffDone = true; }
 }
+setTimeout(function(){ if(!window.__liffDone){ window.__liffDone = true; if(!ME) route(curPage, true); } }, 8000);
 
 // 隱藏重置：連點品牌標誌 3 下（彩排用，清掉這支手機的所有紀錄）
 var taps = 0, tapTimer = null;
@@ -909,19 +1050,89 @@ $('brand').onclick = function(){
 };
 
 // ================= 進入畫面：依網址 page= 決定（LIFF 會把參數放在 liff.state 裡）=================
+function allParams(){ var all = location.search + location.hash; try{ all = decodeURIComponent(all); all = decodeURIComponent(all); }catch(e){} return all; }
 function pageParam(){
-  var all = location.search + location.hash, m;
-  try{ all = decodeURIComponent(all); all = decodeURIComponent(all); }catch(e){}
-  m = all.match(/page=([a-z]+)/) || all.match(/liff\.state=\/?([a-z]+)/);
+  var all = allParams(), m = all.match(/page=([a-z]+)/) || all.match(/liff\.state=\/?([a-z]+)/);
   return m ? m[1] : 'home';
 }
-function route(page){
-  if(page === 'box') openBox();
+var JOIN_CODE = (allParams().match(/code=([A-Za-z0-9]{6})/) || [])[1] || '';
+
+// ================= 購買餐券 =================
+var buy = {pack:'', method:''};
+function renderBuy(){
+  if(!W){ $('b-packs').innerHTML = '<div class="blk lbl" style="text-align:center">' + (ME ? '讀取中…' : '請從 LINE 打開，才能購買') + '</div>'; $('b-method').innerHTML = ''; show('s-buy', 0); return; }
+  var h = '';
+  for(var i=0;i<W.packs.length;i++){ var p = W.packs[i];
+    h += '<button class="blk pk' + (buy.pack === p.id ? ' on' : '') + '" data-p="' + p.id + '"><div class="row"><div><div class="val" style="margin:0">' + esc(p.name) + '</div>' +
+      '<div class="lbl">餐券 ' + p.n + ' 張・每餐 ' + Math.round(p.price / p.n) + ' 元' + (p.gift ? '・' + esc(p.gift) : '') + '</div></div>' +
+      '<div class="val" style="margin:0;white-space:nowrap">' + p.price.toLocaleString() + ' 元</div></div></button>'; }
+  $('b-packs').innerHTML = h;
+  var ps = document.querySelectorAll('#b-packs .pk');
+  for(i=0;i<ps.length;i++) ps[i].onclick = function(){ buy.pack = this.getAttribute('data-p'); $('b-err').textContent = ''; renderBuy(); };
+  chips('b-method', W.methods || [], function(v){ return v === buy.method; }, function(v){ buy.method = v; $('b-err').textContent = ''; renderBuy(); });
+  show('s-buy', 0);
+}
+$('b-pay').onclick = function(){
+  if(!buy.pack){ $('b-err').textContent = '先選一個組合'; return; }
+  if(!buy.method){ $('b-err').textContent = '選一個付款方式'; return; }
+  var b = this; busyBtn(b, true, '付款中…');
+  api('buy', {pack:buy.pack, method:buy.method}, function(r){
+    busyBtn(b, false);
+    if(!r.ok){ $('b-err').textContent = r.msg; return; }
+    buy = {pack:'', method:''}; buzz(); go('home');
+  });
+};
+
+// ================= 加入家庭錢包 =================
+function renderJoin(){
+  $('j-err').textContent = ''; $('j-go').style.display = 'none';
+  if(!JOIN_CODE){ $('j-title').textContent = '邀請連結不完整'; $('j-sub').textContent = '請對方重新傳一次邀請卡'; show('s-join', 0); return; }
+  if(!ME){ $('j-title').textContent = window.__liffDone ? '請從 LINE 打開邀請卡' : '讀取中…'; $('j-sub').textContent = ''; show('s-join', 0); return; }
+  $('j-title').textContent = '讀取中…'; show('s-join', 0);
+  api('peek', {code:JOIN_CODE}, function(r){
+    if(!r.ok){ $('j-title').textContent = r.msg; return; }
+    if(r.already){ $('j-title').textContent = '你已經在這個錢包裡了'; $('j-sub').textContent = ''; return; }
+    $('j-title').textContent = '加入「' + r.owner + '」的家庭錢包？';
+    $('j-sub').textContent = '目前 ' + r.count + ' / ' + r.max + ' 人。加入後大家共用餐券，還盒的盒費也退回這個錢包';
+    $('j-go').style.display = r.count >= r.max ? 'none' : '';
+    if(r.count >= r.max) $('j-err').textContent = '這個錢包已經滿了';
+  });
+}
+$('j-go').onclick = function(){
+  var b = this; busyBtn(b, true, '加入中…');
+  api('join', {code:JOIN_CODE}, function(r){
+    busyBtn(b, false);
+    if(!r.ok){ $('j-err').textContent = r.msg; return; }
+    JOIN_CODE = ''; buzz(); go('home');
+  });
+};
+$('j-home').onclick = $('l-home').onclick = function(e){ e.preventDefault(); go('home'); };
+
+// ================= 使用紀錄 =================
+function renderLog(){
+  var h = '';
+  if(!W) h = '<div class="lbl" style="text-align:center">' + (ME ? '讀取中…' : '請從 LINE 打開') + '</div>';
+  else if(!W.log.length) h = '<div class="lbl" style="text-align:center">還沒有紀錄</div>';
+  else for(var i=0;i<W.log.length;i++){ var l = W.log[i];
+    h += '<div class="lg"><div><b>' + esc(l.what) + '</b><span class="lbl">' + esc(l.t) + '・' + esc(l.who) + '</span></div><div class="lgv">' +
+      (l.dT ? '<span>餐券 ' + esc(l.dT) + '</span>' : '') + (l.dB ? '<span>盒費 ' + esc(l.dB) + '</span>' : '') + '</div></div>'; }
+  $('l-list').innerHTML = h;
+  show('s-log', 0);
+}
+
+function route(page, refresh){
+  if(!refresh && page !== curPage) ord.keep = false;
+  if(refresh && page === 'order' && $('o-form').style.display !== 'none' && ord.meal !== undefined) ord.keep = true;
+  curPage = page;
+  if(page === 'buy') renderBuy();
+  else if(page === 'join') renderJoin();
+  else if(page === 'log') renderLog();
+  else if(page === 'box') openBox();
   else if(page === 'order') renderOrderPage();
   else if(page === 'stamp') renderStampPage();
   else if(page === 'idea') renderIdea();
   else if(page === 'about'){ show('s-about', 0); window.__wantBook = true; setupBook(); }
-  else renderHome();      // home、ticket（舊連結）都到首頁
+  else { curPage = 'home'; renderHome(); }      // home、ticket（舊連結）都到首頁
 }
 renderStamps();
 route(pageParam());
