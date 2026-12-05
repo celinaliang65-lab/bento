@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -236,6 +236,12 @@ select.f:focus{outline:none;border-color:var(--main)}
 .oi{padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
 .oi:first-child{border-top:0}
 .odet{padding:0 0 10px}
+.rbox{display:flex;gap:10px}
+.rbox button{width:48px;height:34px;border:0;border-radius:8px;background:#E5E0D6;position:relative;cursor:pointer;padding:0}
+.rbox button i{position:absolute;left:41%;width:18%;top:0;bottom:0;background:#EFEAE0}
+.rbox button.on{background:var(--box)}
+.rbox button.on i{background:var(--ribbon)}
+.ratelink{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--main);text-decoration:none}
 .reminded{font-size:13px;color:var(--okText);font-weight:700;text-align:center;margin-top:10px;line-height:1.6}
 </style>
 </head>
@@ -278,6 +284,26 @@ select.f:focus{outline:none;border-color:var(--main)}
       <div class="err" id="j-err"></div>
     </div>
     <a class="golink" href="#" id="j-home">回我的餐券 →</a>
+  </section>
+
+  <!-- 用餐評分（?page=rate&oid=訂單編號，取餐後 LINE 評分邀請卡打開） -->
+  <section class="screen" id="s-rate">
+    <div class="ptitle">今天的用餐體驗</div>
+    <div class="lbl" id="t-sub" style="text-align:center;margin:-6px 0 12px">讀取中…</div>
+    <div id="t-form" style="display:none">
+      <div class="blk"><div class="sec">整體評分</div><div class="rbox" id="t-score"></div><div class="lbl" id="t-word" style="margin-top:6px">點便當盒選分數</div></div>
+      <div class="blk"><div class="sec">最喜歡？<small>（可複選）</small></div><div class="chips" id="t-like"></div>
+        <input class="f" id="t-likeNote" maxlength="40" placeholder="想多說一點？（可不填）" style="margin-top:10px"></div>
+      <div class="blk"><div class="sec">最不喜歡？<small>（可不填）</small></div><div class="chips" id="t-dislike"></div>
+        <input class="f" id="t-dislikeNote" maxlength="40" placeholder="想多說一點？（可不填）" style="margin-top:10px"></div>
+      <div class="err" id="t-err" style="text-align:center"></div>
+      <button class="btn wide" id="t-send">送出評分</button>
+    </div>
+    <div class="blk" id="t-done" style="display:none;text-align:center;padding:24px 18px">
+      <div class="val">謝謝你的回饋！</div>
+      <div class="lbl" style="margin-top:6px">主廚和營養師每週會一起看大家的評分，調整下週菜單</div>
+    </div>
+    <a class="golink" href="#" id="t-home">回我的餐券 →</a>
   </section>
 
   <!-- 使用紀錄（?page=log） -->
@@ -440,7 +466,7 @@ select.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、價格、時段、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v5.4 2026-12-05',
+  VERSION: 'v5.5 2026-12-05',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 後台網址；留空就不記錄
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
@@ -453,6 +479,9 @@ var CONFIG = {
   DINNER: ['17:00','17:30','18:00','18:30','19:00','19:30','20:00'],           // 晚餐取餐時段（為了健康，最晚 8 點）
   DEMO_REMIND_MIN: 1,    // 路演示範：按「提醒我」後幾分鐘傳 LINE；改成 0 就是正式模式（取餐前 1 小時）
   IDEA_DAYS: 7,          // 幾天可以投稿一次
+  RATE_WORDS: ['很失望', '普通偏下', '普通', '很不錯', '超喜歡'],                     // 評分 1～5 分的說明
+  RATE_LIKE: ['主菜', '配菜', '口味', '份量', '健康感', '盒子設計'],                   // 最喜歡的選項
+  RATE_DISLIKE: ['太鹹', '太淡', '份量少', '配菜', '溫度', '取餐流程'],                // 最不喜歡的選項
   BAD_WORDS: ['幹','靠北','靠杯','操你','屌','雞掰','機掰','雞巴','林北','你娘','媽的','白痴','白癡','智障','去死','垃圾','屎','fuck','shit'],
   NOTE: '抽到獎勵請截圖給講者看',
   MEALS: {A:'A 紅肉', B:'B 白肉', C:'C 蔬食', M:'今日盲盒'},
@@ -497,6 +526,7 @@ if(!st.hist) st.hist = [];          // 集點卡：每格＝那次還的盒子�
 if(!st.pref) st.pref = {};
 if(st.pref.note == null) st.pref.note = (st.pref.al || []).concat(st.pref.other ? [st.pref.other] : []).join('、');
 if(!st.ideas) st.ideas = [];
+if(!st.rated) st.rated = {};          // 評過分的訂單
 // 隔天自動回到「還沒訂」；盲盒每天可以再開一次
 if(!st.list) st.list = st.cur ? [st.cur] : [];          // 進行中的訂單（可以同時好幾筆）
 delete st.cur;
@@ -604,6 +634,7 @@ function orderBlock(c){
   } else {
     h += '<div class="lbl" style="margin-top:6px;color:var(--okText);font-weight:700">還盒完成 ✓ 集點 +' + (c.add || 1) + '，盒費 ' + CONFIG.BOX_FEE + ' 元已退回錢包</div>';
   }
+  if(c.state !== 'ordered') h += st.rated[c.oid] ? '<div class="lbl" style="margin-top:6px">已評分，謝謝你 ✓</div>' : '<a class="ratelink" href="#" data-oid="' + c.oid + '">幫這一餐評分 →</a>';
   return h + '<div class="err" id="e-' + c.oid + '" style="text-align:center"></div></div>';
 }
 function renderHome(){
@@ -625,6 +656,7 @@ function renderHome(){
   each('.h-pick', function(b){ b.onclick = function(){ doPick(findOrder(b.getAttribute('data-oid')), b); }; });
   each('.h-remind', function(b){ b.onclick = function(){ doRemind(findOrder(b.getAttribute('data-oid')), b); }; });
   each('.h-scan', function(b){ b.onclick = function(){ doReturn(findOrder(b.getAttribute('data-oid')), b, renderHome); }; });
+  each('.ratelink', function(a){ a.onclick = function(e){ e.preventDefault(); RATE_OID = a.getAttribute('data-oid'); go('rate'); }; });
   renderWalletBox();
   show('s-home', 0);
 }
@@ -1205,6 +1237,49 @@ function renderLog(){
   show('s-log', 0);
 }
 
+// ================= 用餐評分 =================
+var RATE_OID = (allParams().match(/oid=([A-Za-z0-9]+)/) || [])[1] || '';
+var rate = {score:0, like:[], dislike:[]};
+function renderRate(){
+  $('t-form').style.display = 'none'; $('t-done').style.display = 'none'; $('t-err').textContent = '';
+  show('s-rate', 0);
+  if(!RATE_OID){ $('t-sub').textContent = '連結不完整，請從評分邀請卡打開'; return; }
+  if(!ME){ $('t-sub').textContent = window.__liffDone ? '請從 LINE 打開評分邀請卡' : '讀取中…'; return; }
+  if(st.rated[RATE_OID]){ $('t-sub').textContent = ''; $('t-done').style.display = ''; return; }
+  $('t-sub').textContent = '讀取中…';
+  api('rateinfo', {oid:RATE_OID}, function(r){
+    if(!r.ok){ $('t-sub').textContent = r.msg; return; }
+    $('t-sub').textContent = r.meal + (r.label ? '・' + r.label : '') + ' ' + r.time + ' 取餐';
+    if(r.rated){ st.rated[RATE_OID] = true; save(); $('t-done').style.display = ''; return; }
+    if(r.state !== '已取餐' && r.state !== '已還盒'){ $('t-sub').textContent += '・取餐後才能評分喔'; return; }
+    rate = {score:0, like:[], dislike:[]}; $('t-likeNote').value = $('t-dislikeNote').value = '';
+    drawRate(); $('t-form').style.display = '';
+  });
+}
+function drawRate(){
+  var h = '';
+  for(var i=1;i<=5;i++) h += '<button aria-label="' + i + ' 分" data-s="' + i + '" class="' + (i <= rate.score ? 'on' : '') + '"><i></i></button>';
+  $('t-score').innerHTML = h;
+  each('#t-score button', function(b){ b.onclick = function(){ rate.score = +b.getAttribute('data-s'); $('t-err').textContent = ''; drawRate(); }; });
+  $('t-word').textContent = rate.score ? rate.score + ' 分・' + CONFIG.RATE_WORDS[rate.score - 1] : '點便當盒選分數';
+  var tog = function(arr, v){ var k = arr.indexOf(v); if(k >= 0) arr.splice(k, 1); else arr.push(v); drawRate(); };
+  chips('t-like', CONFIG.RATE_LIKE, function(v){ return rate.like.indexOf(v) >= 0; }, function(v){ tog(rate.like, v); });
+  chips('t-dislike', CONFIG.RATE_DISLIKE, function(v){ return rate.dislike.indexOf(v) >= 0; }, function(v){ tog(rate.dislike, v); });
+}
+$('t-send').onclick = function(){
+  if(!rate.score){ $('t-err').textContent = '先點便當盒選一個分數'; return; }
+  var ln = $('t-likeNote').value.trim(), dn = $('t-dislikeNote').value.trim();
+  if(hasBad(ln) || hasBad(dn)){ $('t-err').textContent = '換個說法試試看 🙂'; return; }
+  var b = this; busyBtn(b, true, '送出中…');
+  api('rate', {oid:RATE_OID, score:rate.score, like:rate.like.join('、'), likeNote:ln, dislike:rate.dislike.join('、'), dislikeNote:dn}, function(r){
+    busyBtn(b, false);
+    if(!r.ok && r.msg.indexOf('評分過') < 0){ $('t-err').textContent = r.msg; return; }
+    st.rated[RATE_OID] = true; save(); buzz();
+    $('t-form').style.display = 'none'; $('t-done').style.display = '';
+  });
+};
+$('t-home').onclick = function(e){ e.preventDefault(); go('home'); };
+
 function route(page, refresh){
   if(!refresh && page !== curPage) ord.keep = false;
   if(refresh && page === 'order' && ord.meal !== undefined) ord.keep = true;
@@ -1212,6 +1287,7 @@ function route(page, refresh){
   if(page === 'buy') renderBuy();
   else if(page === 'join') renderJoin();
   else if(page === 'log') renderLog();
+  else if(page === 'rate') renderRate();
   else if(page === 'box') openBox();
   else if(page === 'order') renderOrderPage();
   else if(page === 'stamp') renderStampPage();
