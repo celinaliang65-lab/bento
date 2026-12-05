@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v5.7（2026-12-06）「明天還會再打開 LINE 嗎？」改成每天可答一次＋可選填原因；「前 1 小時提醒我」紅字紅框；首頁只顯示待取餐訂單（其他收進「我的訂單」頁，點開看明細、取消、評分）；訂餐頁上方改成一行連結；購買頁顯示首批方案限量 2,000 張與剩餘張數，不夠的組合不能買。v5.6（2026-12-05）餐券組合不含餐盒（每餐 130 元，組合顯示每餐價、幾折、共省多少）；餐盒押金改成個人的：每次取餐付 50 元，帳戶裡有押金就自動用，還盒／取消退回下單人帳戶；用餐券下單也可能要付押金；首單 85 折只打在餐點上；購買逾時先重讀錢包避免重複購買。v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v5.7（2026-12-06）後台跑 clearEvents 後，每支手機下次打開會自動清掉手機上的舊訂單、集點、盲盒與心情紀錄（重新測試用）；「明天還會再打開 LINE 嗎？」改成每天可答一次＋可選填原因；「前 1 小時提醒我」紅字紅框；首頁只顯示待取餐訂單（其他收進「我的訂單」頁，點開看明細、取消、評分）；訂餐頁上方改成一行連結；購買頁顯示首批方案限量 2,000 張與剩餘張數，不夠的組合不能買。v5.6（2026-12-05）餐券組合不含餐盒（每餐 130 元，組合顯示每餐價、幾折、共省多少）；餐盒押金改成個人的：每次取餐付 50 元，帳戶裡有押金就自動用，還盒／取消退回下單人帳戶；用餐券下單也可能要付押金；首單 85 折只打在餐點上；購買逾時先重讀錢包避免重複購買。v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -614,12 +614,19 @@ function api(action, params, cb){       // 呼叫後台（JSONP），15 秒沒�
   var q = 'callback=' + name + '&api=' + action + '&uid=' + encodeURIComponent(ME.uid) + '&name=' + encodeURIComponent(ME.name) + '&dev=' + encodeURIComponent(st.dev);
   for(var k in params) q += '&' + k + '=' + encodeURIComponent(params[k]);
   var finish = function(r){ if(done) return; done = true; try{ delete window[name]; }catch(e){ window[name] = null; } if(sc.parentNode) sc.parentNode.removeChild(sc);
-    if(r && r.ok && r.wid){ W = r; st.w = {tickets:r.tickets, bal:r.bal}; save(); } cb(r || {ok:false, msg:'連線不穩，再試一次', timeout:true}); };
+    if(r && r.ok && r.wid){ syncReset(r.resetId); W = r; st.w = {tickets:r.tickets, bal:r.bal}; save(); } cb(r || {ok:false, msg:'連線不穩，再試一次', timeout:true}); };
   window[name] = finish;
   sc.onerror = function(){ finish(null); };
   setTimeout(function(){ finish(null); }, 30000);
   sc.src = CONFIG.ENDPOINT + '?' + q + '&_=' + Date.now();
   document.body.appendChild(sc);
+}
+function syncReset(id){         // 後台清過資料（clearEvents）→ 這支手機上的舊訂單、集點、盲盒、心情也一起清掉
+  id = id || '';
+  if(st.resetId === undefined && !id){ st.resetId = ''; return; }
+  if(st.resetId === id) return;
+  st.list = []; st.hist = []; st.box = null; st.rated = {}; delete st.cur; delete st.answer; delete st.ansDay; delete st.whyDay;
+  st.resetId = id; save();
 }
 function loadWallet(){
   api('wallet', {}, function(r){ walletState = r.ok ? 'ok' : 'err'; if(!r.ok) W = W || null; route(curPage, true); });
