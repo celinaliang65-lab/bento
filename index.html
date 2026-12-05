@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -440,7 +440,7 @@ select.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、價格、時段、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v5.3 2026-12-05',
+  VERSION: 'v5.4 2026-12-05',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 後台網址；留空就不記錄
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
@@ -1067,7 +1067,8 @@ function setupBook(){
 
 // ================= 分享給朋友＋LINE 登入狀態 =================
 // ---- LINE 卡片：白底、淡色標題區、顏色只點綴在標籤字和按鈕（四種類型四個低彩色）----
-var CARD = {                    // 每種卡片一個柔和色：淡色用在標題區、深一點用在按鈕
+var CARD_BODY_H = '140px';      // 卡片內容區高度（五種卡片一樣高）
+var CARD = {                    // 每種卡片一個柔和色：淡色用在標題區，按鈕是白底＋同色細邊框
   remind: {tint:'#F4ECDA', accent:'#8A6F3E', btn:'#C4A468'},   // 取餐提醒：奶茶黃（提醒卡在 Apps Script，這裡只是同步記錄）
   order:  {tint:'#E8EDF4', accent:'#4F6382', btn:'#7F93AB'},   // 訂單成立：霧藍
   box:    {tint:'#ECEDEF', accent:'#5A6068', btn:'#858B92'},   // 盲盒開箱：灰
@@ -1085,16 +1086,18 @@ function fxCard(kind, tag, title, body, btn, url, alt){
         {type:'box', layout:'vertical', flex:0, backgroundColor:'#FFFFFF', cornerRadius:'999px', paddingTop:'4px', paddingBottom:'4px', paddingStart:'12px', paddingEnd:'12px', contents:[
           fxText(tag, {size:'xs', weight:'bold', color:c.accent, wrap:false})]}]},
       fxText(title, {size:'lg', weight:'bold', color:'#2B3340'})]},
-    body:{type:'box', layout:'vertical', paddingTop:'18px', paddingBottom:'6px', paddingStart:'18px', paddingEnd:'18px', spacing:'md', contents:body},
+    body:{type:'box', layout:'vertical', paddingTop:'16px', paddingBottom:'4px', paddingStart:'18px', paddingEnd:'18px', contents:[
+      {type:'box', layout:'vertical', height:CARD_BODY_H, justifyContent:'center', spacing:'md', contents:body}]},   // 每張卡片內容區一樣高
     footer:{type:'box', layout:'vertical', paddingTop:'12px', paddingBottom:'18px', paddingStart:'18px', paddingEnd:'18px', contents:[
-      {type:'button', style:'primary', height:'md', color:c.btn, action:{type:'uri', label:btn, uri:url}}]}}};
+      {type:'box', layout:'vertical', backgroundColor:'#FFFFFF', borderWidth:'medium', borderColor:c.btn, cornerRadius:'10px', paddingTop:'11px', paddingBottom:'11px',
+        action:{type:'uri', label:btn, uri:url}, contents:[fxText(btn, {size:'md', weight:'bold', align:'center', color:c.accent, wrap:false})]}]}}};
 }
 function boxHero(label){        // 跟九宮格一樣的小盲盒：淺藍盒子＋黃色緞帶＋中間的標籤
-  return {type:'box', layout:'vertical', backgroundColor:'#97AABB', cornerRadius:'14px', height:'124px', justifyContent:'center', alignItems:'center', contents:[
+  return {type:'box', layout:'vertical', backgroundColor:'#97AABB', cornerRadius:'12px', height:'86px', justifyContent:'center', alignItems:'center', contents:[
     {type:'box', layout:'vertical', position:'absolute', offsetTop:'0px', offsetBottom:'0px', offsetStart:'99px', width:'26px', backgroundColor:'#EDBF4C', contents:[]},
-    {type:'box', layout:'vertical', backgroundColor:'#F1EADB', cornerRadius:'10px', paddingTop:'8px', paddingBottom:'10px', paddingStart:'16px', paddingEnd:'16px', contents:[
+    {type:'box', layout:'vertical', backgroundColor:'#F1EADB', cornerRadius:'10px', paddingTop:'5px', paddingBottom:'7px', paddingStart:'16px', paddingEnd:'16px', contents:[
       fxText('我抽到', {size:'xxs', align:'center', wrap:false}),
-      fxText(label, {size:'lg', weight:'bold', align:'center', color:'#2B3340'})]}]};
+      fxText(label, {size:'md', weight:'bold', align:'center', color:'#2B3340'})]}]};
 }
 function shortName(p){ return p.name.split('（')[0]; }
 function doShare(msg){
@@ -1103,7 +1106,7 @@ function doShare(msg){
 $('share-box').onclick = function(){
   var p = findPrize(st.box && st.box.prize);
   doShare(fxCard('box', '盲盒開箱', '我抽到了！', [boxHero(shortName(p)),
-    fxText('每日 20:00 更新・每人限抽 1 個\n換你來抽抽看？', {align:'center'})],
+    fxText('每日 20:00 更新・換你來抽抽看？', {align:'center', size:'xs'})],
     '我也要抽盲盒', 'https://liff.line.me/' + CONFIG.LIFF_ID + '?page=box', '我抽到了「' + shortName(p) + '」！換你來抽盲盒'));
 };
 $('share-book').onclick = function(){
