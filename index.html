@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v5.9（2026-12-06）首頁待取餐：每筆訂單一張淡色小卡、取餐密碼縮小＋「模擬開格取餐」放在同一列；九宮格盲盒加入耳機吊飾娃娃（紅肉／白肉／蔬食／神秘款各 3%，主廚隱藏版 3%），抽到直接在格子上顯示娃娃圖，下單時自動帶出「主餐加購價 399 元」，不想要可以移除；結帳時押金分兩行顯示（餐盒押金 50 元、用帳戶押金折抵 -50 元）。v5.8（2026-12-06）購買頁：組合改 620／2,288／4,420 元（照簡報 v1.9）；耳機吊飾盲盒——嚐鮮組可加購 399 元、20 張以上組合送 1 個、也可單買 450 元；限量字「還剩 X 張・賣完就沒有了」放大成一列；說明文字精簡。v5.7（2026-12-06）後台跑 clearEvents 後，每支手機下次打開會自動清掉手機上的舊訂單、集點、盲盒與心情紀錄（重新測試用）；「明天還會再打開 LINE 嗎？」改成每天可答一次＋可選填原因；「前 1 小時提醒我」紅字紅框；首頁只顯示待取餐訂單（其他收進「我的訂單」頁，點開看明細、取消、評分）；訂餐頁上方改成一行連結；購買頁顯示首批方案限量 2,000 張與剩餘張數，不夠的組合不能買。v5.6（2026-12-05）餐券組合不含餐盒（每餐 130 元，組合顯示每餐價、幾折、共省多少）；餐盒押金改成個人的：每次取餐付 50 元，帳戶裡有押金就自動用，還盒／取消退回下單人帳戶；用餐券下單也可能要付押金；首單 85 折只打在餐點上；購買逾時先重讀錢包避免重複購買。v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v5.9（2026-12-06）評分頁加速：一打開就先顯示評分表（不用等後台），主餐名稱直接從評分卡連結帶入，LINE 登入後就查訂單、不用先等錢包；首頁待取餐：每筆訂單一張淡色小卡、取餐密碼縮小＋「模擬開格取餐」放在同一列；九宮格盲盒加入耳機吊飾娃娃（紅肉／白肉／蔬食／神秘款各 3%，主廚隱藏版 3%），抽到直接在格子上顯示娃娃圖，下單時自動帶出「主餐加購價 399 元」，不想要可以移除；結帳時押金分兩行顯示（餐盒押金 50 元、用帳戶押金折抵 -50 元）。v5.8（2026-12-06）購買頁：組合改 620／2,288／4,420 元（照簡報 v1.9）；耳機吊飾盲盒——嚐鮮組可加購 399 元、20 張以上組合送 1 個、也可單買 450 元；限量字「還剩 X 張・賣完就沒有了」放大成一列；說明文字精簡。v5.7（2026-12-06）後台跑 clearEvents 後，每支手機下次打開會自動清掉手機上的舊訂單、集點、盲盒與心情紀錄（重新測試用）；「明天還會再打開 LINE 嗎？」改成每天可答一次＋可選填原因；「前 1 小時提醒我」紅字紅框；首頁只顯示待取餐訂單（其他收進「我的訂單」頁，點開看明細、取消、評分）；訂餐頁上方改成一行連結；購買頁顯示首批方案限量 2,000 張與剩餘張數，不夠的組合不能買。v5.6（2026-12-05）餐券組合不含餐盒（每餐 130 元，組合顯示每餐價、幾折、共省多少）；餐盒押金改成個人的：每次取餐付 50 元，帳戶裡有押金就自動用，還盒／取消退回下單人帳戶；用餐券下單也可能要付押金；首單 85 折只打在餐點上；購買逾時先重讀錢包避免重複購買。v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -1250,7 +1250,7 @@ function liffReady(){
         $('share-box').style.display = 'block'; $('share-book').style.display = 'block';
       }
       if(!liff.isLoggedIn()){ window.__liffDone = true; route(curPage, true); return; }
-      return liff.getProfile().then(function(p){ ME = {uid:p.userId, name:p.displayName || ''}; window.__liffDone = true; loadWallet(); });
+      return liff.getProfile().then(function(p){ ME = {uid:p.userId, name:p.displayName || ''}; window.__liffDone = true; if(curPage === 'rate') renderRate(); loadWallet(); });
     }).catch(function(){ window.__liffDone = true; route(curPage, true); });
   }catch(e){ window.__liffDone = true; }
 }
@@ -1368,21 +1368,24 @@ function renderLog(){
 
 // ================= 用餐評分 =================
 var RATE_OID = (allParams().match(/oid=([A-Za-z0-9]+)/) || [])[1] || '';
-var rate = {score:0, like:[], dislike:[]};
-function renderRate(){
-  $('t-form').style.display = 'none'; $('t-done').style.display = 'none'; $('t-err').textContent = '';
+var rate = {score:0, like:[], dislike:[]}, rateChecked = '';
+var URL_OID = RATE_OID, RATE_T = (allParams().match(/[?&]t=([^&#]+)/) || [])[1] || '';     // 評分卡連結帶來的主餐名稱，不用等後台就能先顯示
+function renderRate(){        // 先把評分表顯示出來，後台資料在背景確認（不讓客人乾等）
+  $('t-done').style.display = 'none'; $('t-err').textContent = '';
   show('s-rate', 0);
-  if(!RATE_OID){ $('t-sub').textContent = '連結不完整，請從評分邀請卡打開'; return; }
-  if(!ME){ $('t-sub').textContent = window.__liffDone ? '請從 LINE 打開評分邀請卡' : '讀取中…'; return; }
-  if(st.rated[RATE_OID]){ $('t-sub').textContent = ''; $('t-done').style.display = ''; return; }
-  $('t-sub').textContent = '讀取中…';
+  if(!RATE_OID){ $('t-form').style.display = 'none'; $('t-sub').textContent = '連結不完整，請從評分邀請卡打開'; return; }
+  if(st.rated[RATE_OID]){ $('t-form').style.display = 'none'; $('t-sub').textContent = ''; $('t-done').style.display = ''; return; }
+  if(rate.oid !== RATE_OID){ rate = {oid:RATE_OID, score:0, like:[], dislike:[]}; $('t-likeNote').value = $('t-dislikeNote').value = '';
+    $('t-sub').textContent = RATE_OID === URL_OID ? RATE_T : ''; }
+  drawRate(); $('t-form').style.display = '';
+  if(!ME){ if(window.__liffDone) $('t-sub').textContent = '請從 LINE 打開評分邀請卡'; return; }
+  if(rateChecked === RATE_OID) return;
+  rateChecked = RATE_OID;
   api('rateinfo', {oid:RATE_OID}, function(r){
-    if(!r.ok){ $('t-sub').textContent = r.msg; return; }
+    if(!r.ok){ rateChecked = ''; if(r.timeout) return; $('t-form').style.display = 'none'; $('t-sub').textContent = r.msg; return; }
     $('t-sub').textContent = r.meal + (r.label ? '・' + r.label : '') + ' ' + r.time + ' 取餐';
-    if(r.rated){ st.rated[RATE_OID] = true; save(); $('t-done').style.display = ''; return; }
-    if(r.state !== '已取餐' && r.state !== '已還盒'){ $('t-sub').textContent += '・取餐後才能評分喔'; return; }
-    rate = {score:0, like:[], dislike:[]}; $('t-likeNote').value = $('t-dislikeNote').value = '';
-    drawRate(); $('t-form').style.display = '';
+    if(r.rated){ st.rated[RATE_OID] = true; save(); $('t-form').style.display = 'none'; $('t-done').style.display = ''; return; }
+    if(r.state !== '已取餐' && r.state !== '已還盒'){ $('t-form').style.display = 'none'; $('t-sub').textContent += '・取餐後才能評分喔'; }
   });
 }
 function drawRate(){
@@ -1396,6 +1399,7 @@ function drawRate(){
   chips('t-dislike', CONFIG.RATE_DISLIKE, function(v){ return rate.dislike.indexOf(v) >= 0; }, function(v){ tog(rate.dislike, v); });
 }
 $('t-send').onclick = function(){
+  if(!ME){ $('t-err').textContent = window.__liffDone ? '請從 LINE 打開評分邀請卡' : '還在連線 LINE，稍等一下再按'; return; }
   if(!rate.score){ $('t-err').textContent = '先點便當盒選一個分數'; return; }
   var ln = $('t-likeNote').value.trim(), dn = $('t-dislikeNote').value.trim();
   if(hasBad(ln) || hasBad(dn)){ $('t-err').textContent = '換個說法試試看 🙂'; return; }
