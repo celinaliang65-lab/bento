@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v6.1（2026-12-07）一筆訂單可以點多份、各選不同主餐（點主餐＋1 份，最多 4 份，下面可按「－」減少）；餐券、押金、餐點照份數算；模擬開格取餐按鈕拿掉邊框。v6.0（2026-12-07）吊飾盲盒改顯示四款合照（四選一，跟隱藏版一樣用小圓圖）；九宮格獎項改成：首單 85 折 36%、明天加一道配菜 18%、免費升級大份 16%、還盒多集 1 點 15%、耳機吊飾盲盒（4 款隨機，不顯示款式）12%、主廚隱藏版（直接顯示）3%；加配菜／升級大份下單時自動帶入訂單；投稿入選上菜單送 1 張餐券（投稿會記下 LINE 帳號，後台改「入選」自動發券）。v5.9（2026-12-06）評分頁加速：一打開就先顯示評分表（不用等後台），主餐名稱直接從評分卡連結帶入，LINE 登入後就查訂單、不用先等錢包；首頁待取餐：每筆訂單一張淡色小卡、取餐密碼縮小＋「模擬開格取餐」放在同一列；九宮格盲盒加入耳機吊飾娃娃（紅肉／白肉／蔬食／神秘款各 3%，主廚隱藏版 3%），抽到直接在格子上顯示娃娃圖，下單時自動帶出「主餐加購價 399 元」，不想要可以移除；結帳時押金分兩行顯示（餐盒押金 50 元、用帳戶押金折抵 -50 元）。v5.8（2026-12-06）購買頁：組合改 620／2,288／4,420 元（照簡報 v1.9）；耳機吊飾盲盒——嚐鮮組可加購 399 元、20 張以上組合送 1 個、也可單買 450 元；限量字「還剩 X 張・賣完就沒有了」放大成一列；說明文字精簡。v5.7（2026-12-06）後台跑 clearEvents 後，每支手機下次打開會自動清掉手機上的舊訂單、集點、盲盒與心情紀錄（重新測試用）；「明天還會再打開 LINE 嗎？」改成每天可答一次＋可選填原因；「前 1 小時提醒我」紅字紅框；首頁只顯示待取餐訂單（其他收進「我的訂單」頁，點開看明細、取消、評分）；訂餐頁上方改成一行連結；購買頁顯示首批方案限量 2,000 張與剩餘張數，不夠的組合不能買。v5.6（2026-12-05）餐券組合不含餐盒（每餐 130 元，組合顯示每餐價、幾折、共省多少）；餐盒押金改成個人的：每次取餐付 50 元，帳戶裡有押金就自動用，還盒／取消退回下單人帳戶；用餐券下單也可能要付押金；首單 85 折只打在餐點上；購買逾時先重讀錢包避免重複購買。v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v6.2（2026-12-07）九宮格依客人分三種機率：新客人（沒下過單）抽得到首單 85 折；一般客人改抽「單點折 5 元」折價券（存進帳戶、每次單點自動用 1 張）；常客（吃過 3 次以上）才抽得到還盒多集 1 點；修正老客人抽到 85 折、畫面有折但後台沒折的問題。v6.1（2026-12-07）一筆訂單可以點多份、各選不同主餐（點主餐＋1 份，最多 4 份，下面可按「－」減少）；餐券、押金、餐點照份數算；模擬開格取餐按鈕拿掉邊框。v6.0（2026-12-07）吊飾盲盒改顯示四款合照（四選一，跟隱藏版一樣用小圓圖）；九宮格獎項改成：首單 85 折 36%、明天加一道配菜 18%、免費升級大份 16%、還盒多集 1 點 15%、耳機吊飾盲盒（4 款隨機，不顯示款式）12%、主廚隱藏版（直接顯示）3%；加配菜／升級大份下單時自動帶入訂單；投稿入選上菜單送 1 張餐券（投稿會記下 LINE 帳號，後台改「入選」自動發券）。v5.9（2026-12-06）評分頁加速：一打開就先顯示評分表（不用等後台），主餐名稱直接從評分卡連結帶入，LINE 登入後就查訂單、不用先等錢包；首頁待取餐：每筆訂單一張淡色小卡、取餐密碼縮小＋「模擬開格取餐」放在同一列；九宮格盲盒加入耳機吊飾娃娃（紅肉／白肉／蔬食／神秘款各 3%，主廚隱藏版 3%），抽到直接在格子上顯示娃娃圖，下單時自動帶出「主餐加購價 399 元」，不想要可以移除；結帳時押金分兩行顯示（餐盒押金 50 元、用帳戶押金折抵 -50 元）。v5.8（2026-12-06）購買頁：組合改 620／2,288／4,420 元（照簡報 v1.9）；耳機吊飾盲盒——嚐鮮組可加購 399 元、20 張以上組合送 1 個、也可單買 450 元；限量字「還剩 X 張・賣完就沒有了」放大成一列；說明文字精簡。v5.7（2026-12-06）後台跑 clearEvents 後，每支手機下次打開會自動清掉手機上的舊訂單、集點、盲盒與心情紀錄（重新測試用）；「明天還會再打開 LINE 嗎？」改成每天可答一次＋可選填原因；「前 1 小時提醒我」紅字紅框；首頁只顯示待取餐訂單（其他收進「我的訂單」頁，點開看明細、取消、評分）；訂餐頁上方改成一行連結；購買頁顯示首批方案限量 2,000 張與剩餘張數，不夠的組合不能買。v5.6（2026-12-05）餐券組合不含餐盒（每餐 130 元，組合顯示每餐價、幾折、共省多少）；餐盒押金改成個人的：每次取餐付 50 元，帳戶裡有押金就自動用，還盒／取消退回下單人帳戶；用餐券下單也可能要付押金；首單 85 折只打在餐點上；購買逾時先重讀錢包避免重複購買。v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -496,7 +496,7 @@ select.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、價格、時段、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v6.1 2026-12-07',
+  VERSION: 'v6.2 2026-12-07',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 後台網址；留空就不記錄
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
@@ -515,11 +515,13 @@ var CONFIG = {
   NOTE: '抽到獎勵請截圖給講者看',
   MEALS: {A:'A 紅肉', B:'B 白肉', C:'C 蔬食', M:'今日盲盒'},
   PRIZES: [
-    // weight = 權重（加總 100）
-    {id:'P85',   weight:36, badge:'85折', name:'首單 85 折（新客限定，單點時折抵）'},
+    // weight = 權重（每一種客人加總 100）。數字＝所有客人一樣；{新客,一般,常客} 分開設定
+    //   新客 new＝還沒下過單；常客 regular＝吃過 3 次以上（REGULAR_MIN）；其他是一般 normal
+    {id:'P85',   weight:{new:51, normal:0, regular:0},  badge:'85折', name:'首單 85 折（新客限定，單點時折抵）'},
+    {id:'OFF5',  weight:{new:0, normal:51, regular:36}, badge:'折5元', name:'單點折 5 元（存進帳戶，下次單點自動用）', coupon:true},
     {id:'SIDE',  weight:18, badge:'加配菜', name:'明天加一道配菜', perk:true},     // perk：下單時自動帶進訂單，取餐照著出
     {id:'BIG',   weight:16, badge:'升大份', name:'免費升級大份', perk:true},
-    {id:'STAMP', weight:15, badge:'+1點', name:'這盒還盒時多集 1 點'},
+    {id:'STAMP', weight:{new:0, normal:0, regular:15},  badge:'+1點', name:'這盒還盒時多集 1 點'},
     // 耳機吊飾：一般款不顯示是哪一隻（4 款隨機，取餐拆開才知道）；隱藏版直接亮出來。下單時可用主餐加購價帶走
     {id:'DOLL',  weight:12, badge:'吊飾盲盒', name:'耳機吊飾盲盒（4 款隨機）', doll:'BOX'},
     {id:'CHEF',  weight:3,  badge:'隱藏版', name:'主廚隱藏版耳機吊飾', chef:true, doll:'H'}
@@ -534,11 +536,18 @@ var mem = {};               // 無法使用儲存時，退回本次畫面內記�
 function load(){ try{ var s = localStorage.getItem(KEY); return s ? JSON.parse(s) : {}; }catch(e){ return mem; } }
 function save(){ mem = st; try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
 function rand(n){ try{ var a = new Uint32Array(1); crypto.getRandomValues(a); return Math.floor(a[0] / 4294967296 * n); }catch(e){ return Math.floor(Math.random() * n); } }
+var REGULAR_MIN = 3;           // 吃過幾次算常客
+function tier(){               // 新客／一般／常客（錢包還沒讀到就當新客）
+  if(!W) return 'new';
+  if(!W.walletOrders) return 'new';
+  return (W.eaten || 0) >= REGULAR_MIN ? 'regular' : 'normal';
+}
+function weightOf(p){ return typeof p.weight === 'number' ? p.weight : (p.weight[tier()] || 0); }
 function draw(){
   var total = 0, i;
-  for(i = 0; i < CONFIG.PRIZES.length; i++) total += CONFIG.PRIZES[i].weight;
+  for(i = 0; i < CONFIG.PRIZES.length; i++) total += weightOf(CONFIG.PRIZES[i]);
   var r = rand(total);
-  for(i = 0; i < CONFIG.PRIZES.length; i++){ r -= CONFIG.PRIZES[i].weight; if(r < 0) return CONFIG.PRIZES[i]; }
+  for(i = 0; i < CONFIG.PRIZES.length; i++){ r -= weightOf(CONFIG.PRIZES[i]); if(r < 0) return CONFIG.PRIZES[i]; }
   return CONFIG.PRIZES[0];
 }
 function code4(){ var c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = ''; for(var i=0;i<4;i++) s += c[rand(c.length)]; return s; }
@@ -821,6 +830,7 @@ function openBoxClick(){
   var p = draw();                       // 點擊當下決定結果
   st.box = {day:boxDay(), prize:p.id, code:code4(), idx:boxes.indexOf(this)};
   save(); send('prize', p.id);
+  if(p.coupon && ME) api('coupon', {}, function(){});      // 折 5 元：存進帳戶（後台會擋同一天重複存）
   for(var i=0;i<boxes.length;i++) boxes[i].classList.add(boxes[i] === this ? 'pick' : 'dim');
   buzz();
   var reduce = false; try{ reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -838,6 +848,7 @@ function renderResult(){
   if(p.doll === 'BOX') meta += '・4 款隨機，取餐時拆開才揭曉・下單時可用主餐加購價 ' + dollPrice() + ' 元帶走';
   else if(p.doll) meta += '・保證拿到主廚款・下單時可用主餐加購價 ' + dollPrice() + ' 元帶走';
   if(p.perk) meta += '・下單時自動加進訂單，不用另外付錢';
+  if(p.coupon) meta += '・已存進你的帳戶，下次選「單點付款」自動折 5 元';
   $('r-meta').textContent = meta;
   $('r-chef').style.display = p.chef ? '' : 'none';
   $('r-lock').textContent = CONFIG.LOCK_CODE;
@@ -912,7 +923,7 @@ function chips(el, list, isOn, onTap){
   var bs = $(el).querySelectorAll('.chip2');
   for(i=0;i<bs.length;i++) bs[i].onclick = function(){ onTap(this.getAttribute('data-v')); };
 }
-function firstOff(){ return st.box && st.box.prize === 'P85' && !st.box.used; }   // 後台會再確認是不是這個錢包的第一筆
+function firstOff(){ return st.box && st.box.prize === 'P85' && !st.box.used && !!W && !W.walletOrders; }   // 只有還沒下過單的錢包才有（後台也會再確認）
 function todayPerk(){        // 今天抽到、還沒用掉的加配菜／升級大份
   if(!st.box || st.box.day !== boxDay() || st.box.perkUsed) return null;
   var p = findPrize(st.box.prize); return p.perk ? p : null;
@@ -925,8 +936,9 @@ function todayDoll(){        // 今天九宮格抽到、還沒買也沒移除的
 function calc(){            // 押金：帳戶裡有就用，沒有就付 50；單點再加餐點（首單 85 折只打在餐點上）；抽到的娃娃加購 399
   var n = Math.max(1, qtyOf(ord.items || {})), box = CONFIG.BOX_FEE * n, use = Math.min(W ? W.bal : 0, box), depPay = box - use;   // 押金：一份一個盒子
   var off = ord.mode === 'ticket' ? 0 : (firstOff() ? Math.round(CONFIG.MEAL_PRICE * 0.15) : 0);         // 首單 85 折只打一份
-  var meal = ord.mode === 'ticket' ? 0 : CONFIG.MEAL_PRICE * n - off, doll = todayDoll(), dp = doll ? dollPrice() : 0;
-  return {n:n, box:box, pay:meal + depPay + dp, off:off, use:use, depPay:depPay, meal:meal, doll:doll, dp:dp, perk:todayPerk()};
+  var cp = ord.mode === 'pay' && !off && W && W.coupons > 0 ? (W.couponValue || 5) : 0;               // 單點自動用 1 張折價券
+  var meal = ord.mode === 'ticket' ? 0 : CONFIG.MEAL_PRICE * n - off - cp, doll = todayDoll(), dp = doll ? dollPrice() : 0;
+  return {n:n, box:box, cp:cp, pay:meal + depPay + dp, off:off, use:use, depPay:depPay, meal:meal, doll:doll, dp:dp, perk:todayPerk()};
 }
 function perkRow(s){ return s.perk ? '<div class="r off"><span>盲盒獎勵：' + esc(s.perk.name) + '</span><span>0 元</span></div>' : ''; }
 function dollRow(s){
@@ -961,9 +973,11 @@ function renderOrderForm(){
     h += perkRow(s) + depRow(s) + dollRow(s);
     h += '<div class="r tot"><span>今天要付</span><span>' + s.pay + ' 元</span></div>';
     if(firstOff()) h += '<div class="lbl" style="margin-top:4px">你的首單 85 折，選「單點付款」才會用到</div>';
+    else if(W.coupons > 0) h += '<div class="lbl" style="margin-top:4px">你有 ' + W.coupons + ' 張單點折 5 元券，選「單點付款」才會用到</div>';
   } else {
     h += '<div class="r"><span>餐點' + (s.n > 1 ? ' ' + CONFIG.MEAL_PRICE + ' × ' + s.n : '') + '</span><span>' + (CONFIG.MEAL_PRICE * s.n) + ' 元</span></div>';
     if(s.off) h += '<div class="r off"><span>盲盒獎勵：首單 85 折（餐點）</span><span>-' + s.off + ' 元</span></div>';
+    if(s.cp) h += '<div class="r off"><span>折價券（還有 ' + W.coupons + ' 張）</span><span>-' + s.cp + ' 元</span></div>';
     h += perkRow(s) + depRow(s) + dollRow(s);
     h += '<div class="r tot"><span>今天要付</span><span>' + s.pay + ' 元</span></div>';
     if(W.tickets <= 0) h += '<a class="golink" href="#" id="o-buy" style="margin-top:8px">買餐券組合更划算 →</a>';
@@ -1076,7 +1090,7 @@ $('o-send').onclick = function(){
     al:al, day:today(), state:'ordered', at:Date.now(), pickLabel:'明天',
     bonus: !!(st.box && st.box.prize === 'STAMP' && !st.box.stampUsed)};
   var b = this; busyBtn(b, true, '下單中…');
-  api('order', {oid:c.oid, meal:c.meal, items:itemsStr(c.items), time:c.time, slot:c.slot, pin:c.pin, al:al, mode:ord.mode, method:ord.method, off:s.off ? '1' : '', doll:s.doll ? s.doll.id : '', perk:s.perk ? s.perk.id : '', day:c.day}, function(r){
+  api('order', {oid:c.oid, meal:c.meal, items:itemsStr(c.items), time:c.time, slot:c.slot, pin:c.pin, al:al, mode:ord.mode, method:ord.method, off:s.off ? '1' : '', coupon:s.cp ? '1' : '', doll:s.doll ? s.doll.id : '', perk:s.perk ? s.perk.id : '', day:c.day}, function(r){
     busyBtn(b, false);
     if(!r.ok){ $('o-err').textContent = r.msg; if(W) renderOrderForm(); return; }
     var o = r.order; c.pay = o.payText; c.amt = o.pay;
