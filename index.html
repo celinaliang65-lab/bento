@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 盒你一起｜LINE 互動頁  版本 v6.0（2026-12-07）吊飾盲盒改顯示四款合照（四選一，跟隱藏版一樣用小圓圖）；九宮格獎項改成：首單 85 折 36%、明天加一道配菜 18%、免費升級大份 16%、還盒多集 1 點 15%、耳機吊飾盲盒（4 款隨機，不顯示款式）12%、主廚隱藏版（直接顯示）3%；加配菜／升級大份下單時自動帶入訂單；投稿入選上菜單送 1 張餐券（投稿會記下 LINE 帳號，後台改「入選」自動發券）。v5.9（2026-12-06）評分頁加速：一打開就先顯示評分表（不用等後台），主餐名稱直接從評分卡連結帶入，LINE 登入後就查訂單、不用先等錢包；首頁待取餐：每筆訂單一張淡色小卡、取餐密碼縮小＋「模擬開格取餐」放在同一列；九宮格盲盒加入耳機吊飾娃娃（紅肉／白肉／蔬食／神秘款各 3%，主廚隱藏版 3%），抽到直接在格子上顯示娃娃圖，下單時自動帶出「主餐加購價 399 元」，不想要可以移除；結帳時押金分兩行顯示（餐盒押金 50 元、用帳戶押金折抵 -50 元）。v5.8（2026-12-06）購買頁：組合改 620／2,288／4,420 元（照簡報 v1.9）；耳機吊飾盲盒——嚐鮮組可加購 399 元、20 張以上組合送 1 個、也可單買 450 元；限量字「還剩 X 張・賣完就沒有了」放大成一列；說明文字精簡。v5.7（2026-12-06）後台跑 clearEvents 後，每支手機下次打開會自動清掉手機上的舊訂單、集點、盲盒與心情紀錄（重新測試用）；「明天還會再打開 LINE 嗎？」改成每天可答一次＋可選填原因；「前 1 小時提醒我」紅字紅框；首頁只顯示待取餐訂單（其他收進「我的訂單」頁，點開看明細、取消、評分）；訂餐頁上方改成一行連結；購買頁顯示首批方案限量 2,000 張與剩餘張數，不夠的組合不能買。v5.6（2026-12-05）餐券組合不含餐盒（每餐 130 元，組合顯示每餐價、幾折、共省多少）；餐盒押金改成個人的：每次取餐付 50 元，帳戶裡有押金就自動用，還盒／取消退回下單人帳戶；用餐券下單也可能要付押金；首單 85 折只打在餐點上；購買逾時先重讀錢包避免重複購買。v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
+<!-- 盒你一起｜LINE 互動頁  版本 v6.1（2026-12-07）一筆訂單可以點多份、各選不同主餐（點主餐＋1 份，最多 4 份，下面可按「－」減少）；餐券、押金、餐點照份數算；模擬開格取餐按鈕拿掉邊框。v6.0（2026-12-07）吊飾盲盒改顯示四款合照（四選一，跟隱藏版一樣用小圓圖）；九宮格獎項改成：首單 85 折 36%、明天加一道配菜 18%、免費升級大份 16%、還盒多集 1 點 15%、耳機吊飾盲盒（4 款隨機，不顯示款式）12%、主廚隱藏版（直接顯示）3%；加配菜／升級大份下單時自動帶入訂單；投稿入選上菜單送 1 張餐券（投稿會記下 LINE 帳號，後台改「入選」自動發券）。v5.9（2026-12-06）評分頁加速：一打開就先顯示評分表（不用等後台），主餐名稱直接從評分卡連結帶入，LINE 登入後就查訂單、不用先等錢包；首頁待取餐：每筆訂單一張淡色小卡、取餐密碼縮小＋「模擬開格取餐」放在同一列；九宮格盲盒加入耳機吊飾娃娃（紅肉／白肉／蔬食／神秘款各 3%，主廚隱藏版 3%），抽到直接在格子上顯示娃娃圖，下單時自動帶出「主餐加購價 399 元」，不想要可以移除；結帳時押金分兩行顯示（餐盒押金 50 元、用帳戶押金折抵 -50 元）。v5.8（2026-12-06）購買頁：組合改 620／2,288／4,420 元（照簡報 v1.9）；耳機吊飾盲盒——嚐鮮組可加購 399 元、20 張以上組合送 1 個、也可單買 450 元；限量字「還剩 X 張・賣完就沒有了」放大成一列；說明文字精簡。v5.7（2026-12-06）後台跑 clearEvents 後，每支手機下次打開會自動清掉手機上的舊訂單、集點、盲盒與心情紀錄（重新測試用）；「明天還會再打開 LINE 嗎？」改成每天可答一次＋可選填原因；「前 1 小時提醒我」紅字紅框；首頁只顯示待取餐訂單（其他收進「我的訂單」頁，點開看明細、取消、評分）；訂餐頁上方改成一行連結；購買頁顯示首批方案限量 2,000 張與剩餘張數，不夠的組合不能買。v5.6（2026-12-05）餐券組合不含餐盒（每餐 130 元，組合顯示每餐價、幾折、共省多少）；餐盒押金改成個人的：每次取餐付 50 元，帳戶裡有押金就自動用，還盒／取消退回下單人帳戶；用餐券下單也可能要付押金；首單 85 折只打在餐點上；購買逾時先重讀錢包避免重複購買。v5.5（2026-12-05）用餐評分頁（?page=rate&oid=…：1～5 個便當盒、最喜歡、最不喜歡），首頁已取餐的訂單可「幫這一餐評分」。v5.4（2026-12-05）LINE 卡片按鈕改白底＋同色細邊框、五張卡片內容區一樣高。v5.3（2026-12-05）可以同時有多筆訂單（還盒不卡訂餐、首頁列出每筆狀態、訂餐頁上方可看明細與取消）；LINE 卡片改成好遊記結構（淡色標題區＋白色小標籤＋一顆按鈕），每種類型一個柔和色。v5.2：卡片加小盲盒圖、上下留白。v5.1（2026-12-05）抽過盲盒後九宮格照樣出現：「你開過囉～驚喜限量供應」＋每日 20:00 換一輪倒數、點其他盒子會搖頭、按鈕看今天抽到的。v5.0（2026-12-05）餐券錢包：購買存入、下單由後台扣券、我的訂單明細＋取消（取餐前 3 小時）、下單確認卡送進聊天室、家人朋友共用（含主人 4 人）、使用紀錄；訂餐頁點盲盒先開九宮格。v4.1：首頁留白加大；訂餐頁精簡（主餐一排四格、價格移到主餐下、忌口自己寫、取餐時間點開才選：午餐 11:00～14:30、晚餐 17:00～20:00）；投票感謝字放大。v4.0：首頁「我的餐券」依訂單狀態（還沒訂→已訂餐→已取餐→已還盒）自動切換；訂餐＋結帳（忌口過敏、取餐時間、餐券／單點、首單折扣、盒費餘額）；取餐前提醒（真的傳 LINE）；會員條碼還盒；投稿紀錄＋每週 1 次＋審核狀態。v3.5：盲盒淺圍裙藍、束帶鮮黃、波浪抖動。選單：?page=home／box／order／stamp／idea／about -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -187,6 +187,11 @@ textarea.f:focus{outline:none;border-color:var(--main)}
 .meals4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .meals4 .meal{padding:12px 0;border-radius:10px;text-align:center;font-size:14px;font-weight:700;opacity:.5}
 .meals4 .meal.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.meals4 .meal{position:relative}
+.meals4 .meal .q{position:absolute;top:-8px;right:-6px;background:var(--ink);color:#fff;border-radius:12px;font-size:11px;padding:1px 7px}
+.picked{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.picked span{background:var(--book2,#F6F3EC);border-radius:16px;padding:4px 6px 4px 10px;font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.picked button{border:0;background:none;color:#B83A2E;font-size:16px;font-weight:800;padding:0 4px;cursor:pointer}
 .sec{font-weight:700;font-size:15px;margin:22px 0 8px}
 .sec:first-child{margin-top:0}
 .sec small{font-size:12px;color:var(--sub);font-weight:400}
@@ -237,7 +242,7 @@ select.f:focus{outline:none;border-color:var(--main)}
 .pickrow{display:flex;gap:8px;align-items:stretch;margin-top:8px}
 .pickrow .pinrow{flex:1;margin-top:0;padding:6px 12px}
 .pickrow .pinrow b{font-size:24px;letter-spacing:4px}
-.pickrow .btn{width:auto;flex:0 0 auto;padding:6px 12px;font-size:13px;background:#fff;color:var(--main);border:1.5px solid var(--main)}   /* 跟「再訂一餐」同樣式 */
+.pickrow .btn{width:auto;flex:0 0 auto;padding:6px 12px;font-size:13px;background:var(--book);color:#2B3340;border:0}   /* 跟取餐密碼一樣：淺藍底、黑字、無邊框 */
 .ord .reminded{font-size:12px;margin-top:6px;text-align:left}
 .ord .h-remind{width:100%;margin-top:6px;padding:6px;font-size:13px}
 .ord .err{min-height:0;margin:0}.ord .err:not(:empty){margin-top:6px}
@@ -374,13 +379,14 @@ select.f:focus{outline:none;border-color:var(--main)}
     <div class="blk" id="o-busy" style="display:none;padding:12px 16px"></div>
     <div id="o-form">
       <div class="blk sum">
-        <div class="sec">選主餐</div>
+        <div class="sec">選主餐<small>（點一下＋1 份，最多 4 份，可以混著點）</small></div>
         <div class="meals4" id="meals2">
           <button class="meal" data-m="A">A 紅肉</button>
           <button class="meal" data-m="B">B 白肉</button>
           <button class="meal" data-m="C">C 蔬食</button>
           <button class="meal" data-m="M">盲盒</button>
         </div>
+        <div class="picked" id="o-picked"></div>
         <div class="lbl" id="price2" style="margin-top:8px"></div>
         <div class="sec">有不吃或過敏的嗎？<small>（可不填，會記住）</small></div>
         <input class="f" id="o-note" maxlength="30" placeholder="例：花生過敏、不吃香菜">
@@ -490,7 +496,7 @@ select.f:focus{outline:none;border-color:var(--main)}
 <script>
 /* ===== 設定：改文案、價格、時段、網址只改這一區 ===== */
 var CONFIG = {
-  VERSION: 'v6.0 2026-12-07',
+  VERSION: 'v6.1 2026-12-07',
   LIFF_ID: '2012967388-53znnig8',   // LINE LIFF ID
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbz0SNrjuI3bwWmULGfmBSvPup088G3BXJ61Ac8wk3-Ub-5uleff10b0ikFi3In0eeGNYA/exec',  // 後台網址；留空就不記錄
   LOCK_CODE: '0000',     // 台上密碼盒的密碼，抽中「主廚隱藏版」的人會看到
@@ -654,7 +660,7 @@ function sortedList(){ return st.list.slice().sort(function(a, b){ return pickup
 function findOrder(oid){ for(var i=0;i<st.list.length;i++) if(st.list[i].oid === oid) return st.list[i]; return null; }
 var STATE_TXT = {ordered:'已訂餐', picked:'已取餐', returned:'已還盒'};
 function orderBlock(c){
-  var h = '<div class="ord"><div class="row"><div class="val" style="font-size:16px;margin:0">' + CONFIG.MEALS[c.meal] + '</div><span class="st st-' + c.state + '">' + STATE_TXT[c.state] + '</span></div>' +
+  var h = '<div class="ord"><div class="row"><div class="val" style="font-size:16px;margin:0">' + mealName(c) + '</div><span class="st st-' + c.state + '">' + STATE_TXT[c.state] + '</span></div>' +
     '<div class="lbl">' + c.pickLabel + ' ' + c.time + ' 取餐・' + c.slot + ' 號格' + (c.al ? '・忌口：' + esc(c.al) : '') + '</div>';
   if(c.state === 'ordered'){
     h += '<div class="pickrow"><div class="pinrow"><span class="lbl">取餐密碼</span><b>' + c.pin + '</b></div>' +      // 密碼和取餐按鈕同一列
@@ -743,7 +749,7 @@ function doReturn(c, b, after){
   busyBtn(b, true);
   api('return', {oid:c.oid}, function(r){
     if(!r.ok){ busyBtn(b, false); oErr(c, r.msg); if($('s-ok')) $('s-ok').textContent = r.msg; return; }
-    var add = c.bonus ? 2 : 1;
+    var add = qtyOfOrder(c) + (c.bonus ? 1 : 0);      // 一個盒子集 1 點（多份就多個盒子）
     for(var i=0;i<add;i++) st.hist.push(c.meal);
     c.state = 'returned'; c.rday = today(); c.add = add;
     save(); buzz(); renderStamps(add); after(c);
@@ -755,7 +761,7 @@ function doRemind(c, btn){
   if(!ME){ oErr(c, '請從 LINE 裡打開，才能收到提醒'); return; }
   busyBtn(btn, true, '設定中…');
   var at = CONFIG.DEMO_REMIND_MIN > 0 ? Date.now() + CONFIG.DEMO_REMIND_MIN * 60000 : pickupTs(c) - 3600000;
-  send('remind', c.oid, {u:ME.uid, at:at, meal:c.meal, time:c.time, slot:c.slot, pin:c.pin}, function(ok){
+  send('remind', c.oid, {u:ME.uid, at:at, meal:c.meal, label:mealName(c), time:c.time, slot:c.slot, pin:c.pin}, function(ok){
     if(ok === false){ busyBtn(btn, false); oErr(c, '網路不穩，再按一次'); return; }
     c.remindAt = at; save(); buzz(); renderHome();
   });
@@ -887,6 +893,18 @@ for(var j=0;j<opts.length;j++){
 // ================= ④ 我要訂餐＋結帳 =================
 $('price2').textContent = CONFIG.PRICE;
 var orderPre = '', ord = {};
+var MAX_QTY = 4;               // 一筆訂單最多幾份
+function qtyOf(items){ var n = 0; for(var k in items) n += items[k] || 0; return n; }
+function itemsLabel(items){    // 例：A 紅肉×1、B 白肉×1（只有 1 份就只寫主餐名）
+  var out = [], keys = ['A','B','C','M'];
+  if(qtyOf(items) === 1) for(var i=0;i<keys.length;i++) if(items[keys[i]]) return CONFIG.MEALS[keys[i]];
+  for(i=0;i<keys.length;i++) if(items[keys[i]]) out.push(CONFIG.MEALS[keys[i]] + '×' + items[keys[i]]);
+  return out.join('、');
+}
+function itemsStr(items){ var out = []; ['A','B','C','M'].forEach(function(k){ if(items[k]) out.push(k + items[k]); }); return out.join(','); }
+function firstMeal(items){ var keys = ['A','B','C','M']; for(var i=0;i<keys.length;i++) if(items[keys[i]]) return keys[i]; return ''; }
+function mealName(c){ return c.items ? itemsLabel(c.items) : CONFIG.MEALS[c.meal]; }
+function qtyOfOrder(c){ return c.items ? qtyOf(c.items) : 1; }
 function chips(el, list, isOn, onTap){
   var h = '';
   for(var i=0;i<list.length;i++) h += '<button class="chip2' + (isOn(list[i]) ? ' on' : '') + '" data-v="' + esc(list[i]) + '">' + esc(list[i]) + '</button>';
@@ -905,10 +923,10 @@ function todayDoll(){        // 今天九宮格抽到、還沒買也沒移除的
   var p = findPrize(st.box.prize); return p.doll ? p : null;
 }
 function calc(){            // 押金：帳戶裡有就用，沒有就付 50；單點再加餐點（首單 85 折只打在餐點上）；抽到的娃娃加購 399
-  var box = CONFIG.BOX_FEE, use = Math.min(W ? W.bal : 0, box), depPay = box - use;
-  var off = ord.mode === 'ticket' ? 0 : (firstOff() ? Math.round(CONFIG.MEAL_PRICE * 0.15) : 0);
-  var meal = ord.mode === 'ticket' ? 0 : CONFIG.MEAL_PRICE - off, doll = todayDoll(), dp = doll ? dollPrice() : 0;
-  return {pay:meal + depPay + dp, off:off, use:use, depPay:depPay, meal:meal, doll:doll, dp:dp, perk:todayPerk()};
+  var n = Math.max(1, qtyOf(ord.items || {})), box = CONFIG.BOX_FEE * n, use = Math.min(W ? W.bal : 0, box), depPay = box - use;   // 押金：一份一個盒子
+  var off = ord.mode === 'ticket' ? 0 : (firstOff() ? Math.round(CONFIG.MEAL_PRICE * 0.15) : 0);         // 首單 85 折只打一份
+  var meal = ord.mode === 'ticket' ? 0 : CONFIG.MEAL_PRICE * n - off, doll = todayDoll(), dp = doll ? dollPrice() : 0;
+  return {n:n, box:box, pay:meal + depPay + dp, off:off, use:use, depPay:depPay, meal:meal, doll:doll, dp:dp, perk:todayPerk()};
 }
 function perkRow(s){ return s.perk ? '<div class="r off"><span>盲盒獎勵：' + esc(s.perk.name) + '</span><span>0 元</span></div>' : ''; }
 function dollRow(s){
@@ -917,13 +935,19 @@ function dollRow(s){
     ' <a href="#" id="o-dollx" style="color:#B83A2E;font-size:12px;text-decoration:none;white-space:nowrap">✕ 移除</a></span><span style="white-space:nowrap">' + s.dp + ' 元</span></div>';
 }
 function depRow(s){            // 押金分兩行：先列 50 元，帳戶裡有押金再折抵
-  var h = '<div class="r"><span>餐盒押金（還盒就退）</span><span>' + CONFIG.BOX_FEE + ' 元</span></div>';
+  var h = '<div class="r"><span>餐盒押金' + (s.n > 1 ? ' ' + s.n + ' 個' : '') + '（還盒就退）</span><span>' + s.box + ' 元</span></div>';
   if(s.use) h += '<div class="r off"><span>用你帳戶裡的押金折抵（帳戶 ' + W.bal + ' 元）</span><span>-' + s.use + ' 元</span></div>';
   return h;
 }
 function renderOrderForm(){
-  var ms = document.querySelectorAll('#meals2 .meal');
-  for(var i=0;i<ms.length;i++) ms[i].classList.toggle('on', ms[i].getAttribute('data-m') === ord.meal);
+  var ms = document.querySelectorAll('#meals2 .meal'), items = ord.items || {};
+  for(var i=0;i<ms.length;i++){ var k = ms[i].getAttribute('data-m'), q = ms[i].querySelector('.q');
+    ms[i].classList.toggle('on', !!items[k]);
+    if(items[k]){ if(!q){ q = document.createElement('span'); q.className = 'q'; ms[i].appendChild(q); } q.textContent = '×' + items[k]; } else if(q) q.parentNode.removeChild(q); }
+  var ph = '';
+  ['A','B','C','M'].forEach(function(k){ if(items[k]) ph += '<span>' + CONFIG.MEALS[k] + ' ×' + items[k] + '<button aria-label="少一份" data-k="' + k + '">－</button></span>'; });
+  $('o-picked').innerHTML = ph;
+  each('#o-picked button', function(b){ b.onclick = function(){ var k = b.getAttribute('data-k'); ord.items[k]--; if(!ord.items[k]) delete ord.items[k]; renderOrderForm(); }; });
   if(!W){ $('o-mode').innerHTML = ''; $('o-sum').innerHTML = '<div class="lbl">' + (ME ? '讀取錢包中…' : '請從 LINE 打開，才能下單') + '</div>'; $('o-paywrap').style.display = 'none'; return; }
   if(!ord.mode) ord.mode = W.tickets > 0 ? 'ticket' : 'pay';     // 有餐券就預設用餐券
   if(W.tickets <= 0 && ord.mode === 'ticket') ord.mode = 'pay';
@@ -932,12 +956,13 @@ function renderOrderForm(){
   if(W.tickets <= 0) $('o-mode').querySelector('.chip2').disabled = true;
   var s = calc(), h = '';
   if(ord.mode === 'ticket'){
-    h += '<div class="r"><span>使用餐券</span><span>-1 張（剩 ' + (W.tickets - 1) + ' 張）</span></div>';
+    h += '<div class="r"><span>使用餐券</span><span>-' + s.n + ' 張（剩 ' + (W.tickets - s.n) + ' 張）</span></div>';
+    if(W.tickets < s.n) h += '<div class="lbl" style="color:#B83A2E">餐券只剩 ' + W.tickets + ' 張，少點幾份或改用單點</div>';
     h += perkRow(s) + depRow(s) + dollRow(s);
     h += '<div class="r tot"><span>今天要付</span><span>' + s.pay + ' 元</span></div>';
     if(firstOff()) h += '<div class="lbl" style="margin-top:4px">你的首單 85 折，選「單點付款」才會用到</div>';
   } else {
-    h += '<div class="r"><span>餐點</span><span>' + CONFIG.MEAL_PRICE + ' 元</span></div>';
+    h += '<div class="r"><span>餐點' + (s.n > 1 ? ' ' + CONFIG.MEAL_PRICE + ' × ' + s.n : '') + '</span><span>' + (CONFIG.MEAL_PRICE * s.n) + ' 元</span></div>';
     if(s.off) h += '<div class="r off"><span>盲盒獎勵：首單 85 折（餐點）</span><span>-' + s.off + ' 元</span></div>';
     h += perkRow(s) + depRow(s) + dollRow(s);
     h += '<div class="r tot"><span>今天要付</span><span>' + s.pay + ' 元</span></div>';
@@ -961,7 +986,7 @@ function renderHist(){
   if(!list.length) h = '<div class="lbl" style="text-align:center">還沒有訂單</div>';
   for(var i=0;i<list.length;i++){
     var c = list[i], isOpen = openOid === c.oid;
-    h += '<div class="oi" data-oid="' + c.oid + '"><div class="row"><b>' + CONFIG.MEALS[c.meal] + '・' + c.pickLabel + ' ' + c.time + '</b><span class="st st-' + c.state + '">' + STATE_TXT[c.state] + '</span></div></div>';
+    h += '<div class="oi" data-oid="' + c.oid + '"><div class="row"><b>' + mealName(c) + '・' + c.pickLabel + ' ' + c.time + '</b><span class="st st-' + c.state + '">' + STATE_TXT[c.state] + '</span></div></div>';
     if(isOpen){
       var rows = [['取餐', c.pickLabel + ' ' + c.time + '・' + c.slot + ' 號格']];
       if(c.state === 'ordered') rows.push(['取餐密碼', c.pin]);
@@ -973,11 +998,11 @@ function renderHist(){
         if(can) h += '<button class="btn wide btn2 o-cancel" data-oid="' + c.oid + '">取消這筆訂單</button><div class="lbl" style="text-align:center;margin-top:6px">取餐前 ' + CANCEL_H + ' 小時（' + fmtDate(dl, true).slice(5) + '）前可以取消；餐券退回 1 張、押金退回下單人帳戶，單點餐費原路退回</div>';
         else h += '<div class="lbl" style="text-align:center;margin-top:6px">已超過取消時間（取餐前 ' + CANCEL_H + ' 小時）</div>';
       } else if(c.state === 'picked'){
-        h += '<a class="golink hs-stamp" href="#" style="margin-top:8px">吃完記得還盒，押金 ' + CONFIG.BOX_FEE + ' 元會退回：去還盒 →</a>';
+        h += '<a class="golink hs-stamp" href="#" style="margin-top:8px;color:#B83A2E;text-align:left">吃完記得還盒，押金 ' + CONFIG.BOX_FEE + ' 元會退回：去還盒 →</a>';
       } else {
         h += '<div class="lbl" style="margin-top:6px;color:var(--okText);font-weight:700">還盒完成 ✓ 押金 ' + CONFIG.BOX_FEE + ' 元已退回下單人帳戶</div>';
       }
-      if(c.state !== 'ordered') h += st.rated[c.oid] ? '<div class="lbl" style="margin-top:6px">已評分，謝謝你 ✓</div>' : '<a class="ratelink" href="#" data-oid="' + c.oid + '">幫這一餐評分 →</a>';
+      if(c.state !== 'ordered') h += st.rated[c.oid] ? '<div class="lbl" style="margin-top:6px">已評分，謝謝你 ✓</div>' : '<a class="ratelink" href="#" data-oid="' + c.oid + '" style="color:#B83A2E">幫這一餐評分 →</a>';
       h += '<div class="err" id="e-' + c.oid + '" style="text-align:center"></div></div>';
     }
   }
@@ -1000,7 +1025,8 @@ $('hs-home').onclick = function(e){ e.preventDefault(); go('home'); };
 function renderOrderPage(){
   renderOrderLink();
   if(!ord.keep){
-    ord = {meal:orderPre, time:'', mode:'', method:''};      // 付款方式等錢包讀到再決定
+    ord = {items:{}, time:'', mode:'', method:''};      // 付款方式等錢包讀到再決定
+    if(orderPre) ord.items[orderPre] = 1;
     $('o-note').value = st.pref.note || '';
     var h = '<option value="">請選擇取餐時間</option><optgroup label="午餐">';
     for(var i=0;i<CONFIG.LUNCH.length;i++) h += '<option>' + CONFIG.LUNCH[i] + '</option>';
@@ -1017,17 +1043,18 @@ var meals2 = document.querySelectorAll('#meals2 .meal');
 for(var m2=0;m2<meals2.length;m2++) meals2[m2].onclick = function(){
   var m = this.getAttribute('data-m');
   if(m === 'M' && !st.box){ go('box'); return; }      // 盲盒：今天還沒開過，先去九宮格開盒
-  ord.meal = m; $('o-err').textContent = ''; renderOrderForm(); };
+  if(qtyOf(ord.items) >= MAX_QTY){ $('o-err').textContent = '一筆訂單最多 ' + MAX_QTY + ' 份'; return; }
+  ord.items[m] = (ord.items[m] || 0) + 1; $('o-err').textContent = ''; renderOrderForm(); };
 $('o-time').onchange = function(){ ord.time = this.value; $('o-err').textContent = ''; };
 function confirmCard(c){       // 下單成功：由客人把確認卡送進聊天室（不用官方帳號的則數）
   var payTxt = c.pay === '餐券' ? '餐券（剩 ' + (W ? W.tickets : '') + ' 張）' : c.pay + (c.amt ? ' ' + c.amt + ' 元' : '');
   return fxCard('order', '訂單成立 ✓', '明天的餐訂好了', [
-    fxText(CONFIG.MEALS[c.meal], {size:'lg', weight:'bold', color:'#2B3340'}),
+    fxText(mealName(c), {size:'lg', weight:'bold', color:'#2B3340'}),
     {type:'box', layout:'vertical', contents:[
       fxKv('取餐', c.pickLabel + ' ' + c.time + '・' + c.slot + ' 號格'), {type:'separator', color:'#F0ECE4'},
       fxKv('取餐密碼', c.pin), {type:'separator', color:'#F0ECE4'},
       fxKv('付款', payTxt)]}],
-    '查看訂單明細', 'https://liff.line.me/' + CONFIG.LIFF_ID + '?page=order', '訂單成立：' + CONFIG.MEALS[c.meal] + ' ' + c.pickLabel + ' ' + c.time);
+    '查看訂單明細', 'https://liff.line.me/' + CONFIG.LIFF_ID + '?page=order', '訂單成立：' + mealName(c) + ' ' + c.pickLabel + ' ' + c.time);
 }
 function sendConfirm(c){
   try{
@@ -1036,18 +1063,20 @@ function sendConfirm(c){
 }
 $('o-send').onclick = function(){
   if(!W){ $('o-err').textContent = ME ? '錢包讀取中，稍等一下' : '請從 LINE 打開，才能下單'; return; }
-  if(!ord.meal){ $('o-err').textContent = '先選一個主餐'; return; }
+  if(!qtyOf(ord.items)){ $('o-err').textContent = '先選一個主餐'; return; }
+  if(ord.mode === 'ticket' && W.tickets < qtyOf(ord.items)){ $('o-err').textContent = '餐券只剩 ' + W.tickets + ' 張'; return; }
   if(!ord.time){ $('o-err').textContent = '選一個取餐時間'; return; }
   var s = calc();
   if(s.pay > 0 && !ord.method){ $('o-err').textContent = '選一個付款方式'; return; }
   var al = $('o-note').value.trim();
   if(hasBad(al)){ $('o-err').textContent = '忌口欄換個說法試試看 🙂'; return; }
   st.pref.note = al; save();
-  var c = {oid:'O' + Date.now().toString(36).toUpperCase() + code4(), meal:ord.meal, time:ord.time, slot:1 + rand(12), pin:pin4(),
+  var items = JSON.parse(JSON.stringify(ord.items));
+  var c = {oid:'O' + Date.now().toString(36).toUpperCase() + code4(), meal:firstMeal(items), items:items, time:ord.time, slot:1 + rand(12), pin:pin4(),
     al:al, day:today(), state:'ordered', at:Date.now(), pickLabel:'明天',
     bonus: !!(st.box && st.box.prize === 'STAMP' && !st.box.stampUsed)};
   var b = this; busyBtn(b, true, '下單中…');
-  api('order', {oid:c.oid, meal:c.meal, time:c.time, slot:c.slot, pin:c.pin, al:al, mode:ord.mode, method:ord.method, off:s.off ? '1' : '', doll:s.doll ? s.doll.id : '', perk:s.perk ? s.perk.id : '', day:c.day}, function(r){
+  api('order', {oid:c.oid, meal:c.meal, items:itemsStr(c.items), time:c.time, slot:c.slot, pin:c.pin, al:al, mode:ord.mode, method:ord.method, off:s.off ? '1' : '', doll:s.doll ? s.doll.id : '', perk:s.perk ? s.perk.id : '', day:c.day}, function(r){
     busyBtn(b, false);
     if(!r.ok){ $('o-err').textContent = r.msg; if(W) renderOrderForm(); return; }
     var o = r.order; c.pay = o.payText; c.amt = o.pay;
@@ -1076,7 +1105,7 @@ var lastReturned = null;
 $('s-scan').onclick = function(){      // 回收機掃會員條碼：算到最早取餐、還沒還的那一盒
   var c = sortedList().filter(function(o){ return o.state === 'picked'; })[0];
   doReturn(c, this, function(c){ lastReturned = c; var keep = $('dots2').innerHTML; renderStampPage(); $('dots2').innerHTML = keep;
-    $('s-ok').textContent = CONFIG.MEALS[c.meal] + ' 的盒子已歸還・集點 +' + c.add + '・押金 ' + CONFIG.BOX_FEE + ' 元已退回你的帳戶（押金 ' + bl() + ' 元）'; lastReturned = null; });
+    $('s-ok').textContent = mealName(c) + ' 的盒子已歸還・集點 +' + c.add + '・押金 ' + (CONFIG.BOX_FEE * qtyOfOrder(c)) + ' 元已退回你的帳戶（押金 ' + bl() + ' 元）'; lastReturned = null; });
 };
 
 // ================= ⑥ 菜單投稿 =================
@@ -1418,7 +1447,7 @@ $('t-home').onclick = function(e){ e.preventDefault(); go('home'); };
 
 function route(page, refresh){
   if(!refresh && page !== curPage) ord.keep = false;
-  if(refresh && page === 'order' && ord.meal !== undefined) ord.keep = true;
+  if(refresh && page === 'order' && ord.items !== undefined) ord.keep = true;
   curPage = page;
   if(page === 'buy') renderBuy();
   else if(page === 'join') renderJoin();
